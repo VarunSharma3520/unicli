@@ -1,0 +1,7 @@
+{
+  "name": "git",
+  "version": "1.0.0",
+  "description": "Git CLI definition",
+  "ir": "ir.json",
+  "author":"varun sharma"
+}

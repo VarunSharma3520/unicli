@@ -1,0 +1,3399 @@
+{
+  "id": "git",
+  "name": "git",
+  "description": "Distributed version control system",
+  "longDescription": "Git is a distributed version control system for tracking changes in source code and coordinating work between developers.",
+  "metadata": {
+    "author": "Git contributors",
+    "homepage": "https://git-scm.com",
+    "documentation": {
+      "url": "https://git-scm.com/docs"
+    },
+    "source": {
+      "type": "manual",
+      "adapter": "git"
+    }
+  },
+  "globalOptions": [
+    {
+      "id": "git.global.version",
+      "names": [
+        "--version"
+      ],
+      "description": "Print the Git version and exit.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.help",
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display help information.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.exec-path",
+      "names": [
+        "--exec-path"
+      ],
+      "description": "Show the path where Git programs are installed.",
+      "schema": {
+        "type": "path"
+      },
+      "valueName": "PATH"
+    },
+    {
+      "id": "git.global.html-path",
+      "names": [
+        "--html-path"
+      ],
+      "description": "Print the path to Git's HTML documentation.",
+      "schema": {
+        "type": "path"
+      },
+      "valueName": "PATH"
+    },
+    {
+      "id": "git.global.man-path",
+      "names": [
+        "--man-path"
+      ],
+      "description": "Print the path to Git's manual pages.",
+      "schema": {
+        "type": "path"
+      },
+      "valueName": "PATH"
+    },
+    {
+      "id": "git.global.info-path",
+      "names": [
+        "--info-path"
+      ],
+      "description": "Print the path to Git's info documentation.",
+      "schema": {
+        "type": "path"
+      },
+      "valueName": "PATH"
+    },
+    {
+      "id": "git.global.git-dir",
+      "names": [
+        "--git-dir"
+      ],
+      "valueName": "PATH",
+      "description": "Set the path to the repository.",
+      "schema": {
+        "type": "directory"
+      }
+    },
+    {
+      "id": "git.global.work-tree",
+      "names": [
+        "--work-tree"
+      ],
+      "valueName": "PATH",
+      "description": "Set the path to the working tree.",
+      "schema": {
+        "type": "directory"
+      }
+    },
+    {
+      "id": "git.global.namespace",
+      "names": [
+        "--namespace"
+      ],
+      "valueName": "NAME",
+      "description": "Set the Git namespace.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "git.global.bare",
+      "names": [
+        "--bare"
+      ],
+      "description": "Treat the repository as a bare repository.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.no-pager",
+      "names": [
+        "--no-pager"
+      ],
+      "description": "Do not pipe Git output into a pager.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.paginate",
+      "names": [
+        "--paginate"
+      ],
+      "description": "Pipe output into a pager.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.no-replace-objects",
+      "names": [
+        "--no-replace-objects"
+      ],
+      "description": "Do not use replacement refs.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.literal-pathspecs",
+      "names": [
+        "--literal-pathspecs"
+      ],
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.glob-pathspecs",
+      "names": [
+        "--glob-pathspecs"
+      ],
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.noglob-pathspecs",
+      "names": [
+        "--noglob-pathspecs"
+      ],
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "git.global.icase-pathspecs",
+      "names": [
+        "--icase-pathspecs"
+      ],
+      "schema": {
+        "type": "boolean"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "name": "GIT_DIR",
+      "description": "Location of the Git repository.",
+      "schema": {
+        "type": "directory"
+      }
+    },
+    {
+      "name": "GIT_WORK_TREE",
+      "description": "Location of the working tree.",
+      "schema": {
+        "type": "directory"
+      }
+    },
+    {
+      "name": "GIT_INDEX_FILE",
+      "description": "Alternative index file.",
+      "schema": {
+        "type": "file"
+      }
+    },
+    {
+      "name": "GIT_OBJECT_DIRECTORY",
+      "description": "Alternative object database directory.",
+      "schema": {
+        "type": "directory"
+      }
+    },
+    {
+      "name": "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "description": "Additional object database locations.",
+      "schema": {
+        "type": "list"
+      }
+    },
+    {
+      "name": "GIT_CONFIG_GLOBAL",
+      "description": "Override the global Git configuration file.",
+      "schema": {
+        "type": "file"
+      }
+    },
+    {
+      "name": "GIT_CONFIG_SYSTEM",
+      "description": "Override the system Git configuration file.",
+      "schema": {
+        "type": "file"
+      }
+    },
+    {
+      "name": "GIT_SSH_COMMAND",
+      "description": "SSH command used by Git.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_EDITOR",
+      "description": "Editor used by Git.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_PAGER",
+      "description": "Pager used for Git output.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_AUTHOR_NAME",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_AUTHOR_EMAIL",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_COMMITTER_NAME",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "GIT_COMMITTER_EMAIL",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "root": {
+    "id": "git",
+    "name": "git",
+    "description": "Distributed version control system",
+    "commands": [
+      {
+        "id": "git.init",
+        "name": "init",
+        "description": "Create an empty Git repository or reinitialize an existing one.",
+        "arguments": [
+          {
+            "id": "git.init.directory",
+            "name": "DIRECTORY",
+            "description": "Directory in which to initialize the repository.",
+            "required": false,
+            "schema": {
+              "type": "directory"
+            },
+            "position": 0
+          }
+        ],
+        "options": [
+          {
+            "id": "git.init.quiet",
+            "names": [
+              "-q",
+              "--quiet"
+            ],
+            "description": "Suppress output.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.init.bare",
+            "names": [
+              "--bare"
+            ],
+            "description": "Create a bare repository.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.init.template",
+            "names": [
+              "--template"
+            ],
+            "valueName": "DIRECTORY",
+            "schema": {
+              "type": "directory"
+            }
+          },
+          {
+            "id": "git.init.shared",
+            "names": [
+              "--shared"
+            ],
+            "valueName": "PERMISSIONS",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.init.initial-branch",
+            "names": [
+              "-b",
+              "--initial-branch"
+            ],
+            "valueName": "NAME",
+            "description": "Use NAME as the initial branch name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.clone",
+        "name": "clone",
+        "description": "Clone a repository into a new directory.",
+        "arguments": [
+          {
+            "id": "git.clone.repository",
+            "name": "REPOSITORY",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "git-url"
+            },
+            "position": 0
+          },
+          {
+            "id": "git.clone.directory",
+            "name": "DIRECTORY",
+            "required": false,
+            "schema": {
+              "type": "directory"
+            },
+            "position": 1
+          }
+        ],
+        "options": [
+          {
+            "id": "git.clone.local",
+            "names": [
+              "-l",
+              "--local"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.no-hardlinks",
+            "names": [
+              "-s",
+              "--no-hardlinks"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.shared",
+            "names": [
+              "--shared"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.reference",
+            "names": [
+              "--reference"
+            ],
+            "valueName": "REPOSITORY",
+            "schema": {
+              "type": "path"
+            }
+          },
+          {
+            "id": "git.clone.dissociate",
+            "names": [
+              "--dissociate"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.quiet",
+            "names": [
+              "-q",
+              "--quiet"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.verbose",
+            "names": [
+              "-v",
+              "--verbose"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.progress",
+            "names": [
+              "--progress"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.no-checkout",
+            "names": [
+              "-n",
+              "--no-checkout"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.bare",
+            "names": [
+              "--bare"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.mirror",
+            "names": [
+              "--mirror"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.origin",
+            "names": [
+              "-o",
+              "--origin"
+            ],
+            "valueName": "NAME",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.clone.branch",
+            "names": [
+              "-b",
+              "--branch"
+            ],
+            "valueName": "BRANCH",
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic",
+                "description": "Complete available remote branches."
+              }
+            }
+          },
+          {
+            "id": "git.clone.depth",
+            "names": [
+              "--depth"
+            ],
+            "valueName": "DEPTH",
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          },
+          {
+            "id": "git.clone.single-branch",
+            "names": [
+              "--single-branch"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clone.recurse-submodules",
+            "names": [
+              "--recurse-submodules"
+            ],
+            "valueName": "PATH",
+            "schema": {
+              "type": "list"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.status",
+        "name": "status",
+        "aliases": [
+          "st"
+        ],
+        "description": "Show the working tree status.",
+        "options": [
+          {
+            "id": "git.status.short",
+            "names": [
+              "-s",
+              "--short"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.status.branch",
+            "names": [
+              "-b",
+              "--branch"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.status.show-stash",
+            "names": [
+              "--show-stash"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.status.untracked-files",
+            "names": [
+              "-u",
+              "--untracked-files"
+            ],
+            "valueName": "MODE",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "no",
+                  "label": "No"
+                },
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "all",
+                  "label": "All"
+                }
+              ]
+            }
+          },
+          {
+            "id": "git.status.ignore-submodules",
+            "names": [
+              "--ignore-submodules"
+            ],
+            "valueName": "WHEN",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "none"
+                },
+                {
+                  "value": "untracked"
+                },
+                {
+                  "value": "dirty"
+                },
+                {
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.add",
+        "name": "add",
+        "description": "Add file contents to the index.",
+        "arguments": [
+          {
+            "id": "git.add.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "required": false,
+            "schema": {
+              "type": "path",
+              "cardinality": {
+                "min": 0
+              },
+              "completion": {
+                "type": "file"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.add.all",
+            "names": [
+              "-A",
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.add.update",
+            "names": [
+              "-u",
+              "--update"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.add.patch",
+            "names": [
+              "-p",
+              "--patch"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.add.interactive",
+            "names": [
+              "-i",
+              "--interactive"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.add.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.rm",
+        "name": "rm",
+        "description": "Remove files from the working tree and index.",
+        "arguments": [
+          {
+            "id": "git.rm.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.rm.cached",
+            "names": [
+              "--cached"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rm.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rm.recursive",
+            "names": [
+              "-r"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.mv",
+        "name": "mv",
+        "description": "Move or rename a file, directory, or symlink.",
+        "arguments": [
+          {
+            "id": "git.mv.source",
+            "name": "SOURCE",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          },
+          {
+            "id": "git.mv.destination",
+            "name": "DESTINATION",
+            "required": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.commit",
+        "name": "commit",
+        "description": "Record changes to the repository.",
+        "options": [
+          {
+            "id": "git.commit.all",
+            "names": [
+              "-a",
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.patch",
+            "names": [
+              "-p",
+              "--patch"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.message",
+            "names": [
+              "-m",
+              "--message"
+            ],
+            "valueName": "MESSAGE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.commit.file",
+            "names": [
+              "-F",
+              "--file"
+            ],
+            "valueName": "FILE",
+            "schema": {
+              "type": "file"
+            }
+          },
+          {
+            "id": "git.commit.amend",
+            "names": [
+              "--amend"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.no-edit",
+            "names": [
+              "--no-edit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.signoff",
+            "names": [
+              "-s",
+              "--signoff"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.gpg-sign",
+            "names": [
+              "-S",
+              "--gpg-sign"
+            ],
+            "valueName": "KEYID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.commit.no-verify",
+            "names": [
+              "-n",
+              "--no-verify"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.commit.allow-empty",
+            "names": [
+              "--allow-empty"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "type": "conflicts",
+            "targets": [
+              "git.commit.message",
+              "git.commit.file"
+            ],
+            "description": "Message and message-file options cannot be used together."
+          }
+        ]
+      },
+      {
+        "id": "git.diff",
+        "name": "diff",
+        "description": "Show changes between commits, commit and working tree, etc.",
+        "arguments": [
+          {
+            "id": "git.diff.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.diff.cached",
+            "names": [
+              "--cached",
+              "--staged"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.diff.stat",
+            "names": [
+              "--stat"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.diff.name-only",
+            "names": [
+              "--name-only"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.diff.name-status",
+            "names": [
+              "--name-status"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.diff.color",
+            "names": [
+              "--color"
+            ],
+            "valueName": "WHEN",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "always"
+                },
+                {
+                  "value": "never"
+                },
+                {
+                  "value": "auto"
+                }
+              ]
+            }
+          },
+          {
+            "id": "git.diff.word-diff",
+            "names": [
+              "--word-diff"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.log",
+        "name": "log",
+        "description": "Show commit logs.",
+        "arguments": [
+          {
+            "id": "git.log.revision",
+            "name": "REVISION",
+            "repeated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.log.oneline",
+            "names": [
+              "--oneline"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.log.graph",
+            "names": [
+              "--graph"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.log.decorate",
+            "names": [
+              "--decorate"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.log.all",
+            "names": [
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.log.follow",
+            "names": [
+              "--follow"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.log.author",
+            "names": [
+              "--author"
+            ],
+            "valueName": "AUTHOR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.log.grep",
+            "names": [
+              "--grep"
+            ],
+            "valueName": "PATTERN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.log.since",
+            "names": [
+              "--since"
+            ],
+            "valueName": "DATE",
+            "schema": {
+              "type": "date"
+            }
+          },
+          {
+            "id": "git.log.until",
+            "names": [
+              "--until"
+            ],
+            "valueName": "DATE",
+            "schema": {
+              "type": "date"
+            }
+          },
+          {
+            "id": "git.log.max-count",
+            "names": [
+              "-n",
+              "--max-count"
+            ],
+            "valueName": "NUMBER",
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.show",
+        "name": "show",
+        "description": "Show various types of objects.",
+        "arguments": [
+          {
+            "id": "git.show.object",
+            "name": "OBJECT",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic",
+                "description": "Complete Git object names and refs."
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.show.stat",
+            "names": [
+              "--stat"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.show.name-only",
+            "names": [
+              "--name-only"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.show.format",
+            "names": [
+              "--format"
+            ],
+            "valueName": "FORMAT",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.branch",
+        "name": "branch",
+        "description": "List, create, or delete branches.",
+        "arguments": [
+          {
+            "id": "git.branch.branch",
+            "name": "BRANCH",
+            "repeated": true,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic",
+                "description": "Complete existing or possible branch names."
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.branch.delete",
+            "names": [
+              "-d",
+              "--delete"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.force-delete",
+            "names": [
+              "-D"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.move",
+            "names": [
+              "-m",
+              "--move"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.copy",
+            "names": [
+              "-c",
+              "--copy"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.list",
+            "names": [
+              "-l",
+              "--list"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.all",
+            "names": [
+              "-a",
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.remotes",
+            "names": [
+              "-r",
+              "--remotes"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.verbose",
+            "names": [
+              "-v",
+              "--verbose"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.branch.set-upstream",
+            "names": [
+              "--set-upstream-to"
+            ],
+            "valueName": "UPSTREAM",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.switch",
+        "name": "switch",
+        "description": "Switch branches.",
+        "arguments": [
+          {
+            "id": "git.switch.branch",
+            "name": "BRANCH",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic",
+                "description": "Complete local and remote branch names."
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.switch.create",
+            "names": [
+              "-c",
+              "--create"
+            ],
+            "valueName": "BRANCH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.switch.force-create",
+            "names": [
+              "-C"
+            ],
+            "valueName": "BRANCH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.switch.detach",
+            "names": [
+              "--detach"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.switch.force",
+            "names": [
+              "--discard-changes"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.checkout",
+        "name": "checkout",
+        "description": "Switch branches or restore working tree files.",
+        "arguments": [
+          {
+            "id": "git.checkout.branch",
+            "name": "BRANCH",
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          },
+          {
+            "id": "git.checkout.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.checkout.create",
+            "names": [
+              "-b"
+            ],
+            "valueName": "BRANCH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.checkout.force-create",
+            "names": [
+              "-B"
+            ],
+            "valueName": "BRANCH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.checkout.detach",
+            "names": [
+              "--detach"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.checkout.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.restore",
+        "name": "restore",
+        "description": "Restore working tree files.",
+        "arguments": [
+          {
+            "id": "git.restore.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path",
+              "completion": {
+                "type": "file"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.restore.source",
+            "names": [
+              "--source"
+            ],
+            "valueName": "TREE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.restore.staged",
+            "names": [
+              "--staged"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.restore.worktree",
+            "names": [
+              "--worktree"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.restore.patch",
+            "names": [
+              "-p",
+              "--patch"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.reset",
+        "name": "reset",
+        "description": "Reset current HEAD to the specified state.",
+        "arguments": [
+          {
+            "id": "git.reset.commit",
+            "name": "COMMIT",
+            "schema": {
+              "type": "string",
+              "default": "HEAD",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          },
+          {
+            "id": "git.reset.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.reset.soft",
+            "names": [
+              "--soft"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.reset.mixed",
+            "names": [
+              "--mixed"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.reset.hard",
+            "names": [
+              "--hard"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.reset.merge",
+            "names": [
+              "--merge"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.reset.keep",
+            "names": [
+              "--keep"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.merge",
+        "name": "merge",
+        "description": "Join two or more development histories together.",
+        "arguments": [
+          {
+            "id": "git.merge.commit",
+            "name": "COMMIT",
+            "repeated": true,
+            "required": true,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.merge.no-commit",
+            "names": [
+              "--no-commit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.edit",
+            "names": [
+              "--edit",
+              "-e"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.no-edit",
+            "names": [
+              "--no-edit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.ff",
+            "names": [
+              "--ff"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.no-ff",
+            "names": [
+              "--no-ff"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.ff-only",
+            "names": [
+              "--ff-only"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.squash",
+            "names": [
+              "--squash"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.merge.abort",
+            "names": [
+              "--abort"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.rebase",
+        "name": "rebase",
+        "description": "Reapply commits on top of another base tip.",
+        "arguments": [
+          {
+            "id": "git.rebase.upstream",
+            "name": "UPSTREAM",
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          },
+          {
+            "id": "git.rebase.branch",
+            "name": "BRANCH",
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.rebase.interactive",
+            "names": [
+              "-i",
+              "--interactive"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rebase.continue",
+            "names": [
+              "--continue"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rebase.abort",
+            "names": [
+              "--abort"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rebase.skip",
+            "names": [
+              "--skip"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rebase.autostash",
+            "names": [
+              "--autostash"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.rebase.no-autostash",
+            "names": [
+              "--no-autostash"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.cherry-pick",
+        "name": "cherry-pick",
+        "description": "Apply the changes introduced by some existing commits.",
+        "arguments": [
+          {
+            "id": "git.cherry-pick.commit",
+            "name": "COMMIT",
+            "repeated": true,
+            "required": true,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.cherry-pick.edit",
+            "names": [
+              "-e",
+              "--edit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.cherry-pick.mainline",
+            "names": [
+              "-m",
+              "--mainline"
+            ],
+            "valueName": "PARENT-NUMBER",
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          },
+          {
+            "id": "git.cherry-pick.no-commit",
+            "names": [
+              "-n",
+              "--no-commit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.cherry-pick.continue",
+            "names": [
+              "--continue"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.cherry-pick.abort",
+            "names": [
+              "--abort"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.cherry-pick.skip",
+            "names": [
+              "--skip"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.revert",
+        "name": "revert",
+        "description": "Revert some existing commits.",
+        "arguments": [
+          {
+            "id": "git.revert.commit",
+            "name": "COMMIT",
+            "repeated": true,
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.revert.edit",
+            "names": [
+              "-e",
+              "--edit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.revert.no-edit",
+            "names": [
+              "--no-edit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.revert.mainline",
+            "names": [
+              "-m",
+              "--mainline"
+            ],
+            "valueName": "PARENT-NUMBER",
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          },
+          {
+            "id": "git.revert.continue",
+            "names": [
+              "--continue"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.revert.abort",
+            "names": [
+              "--abort"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.stash",
+        "name": "stash",
+        "description": "Stash the changes in a dirty working directory away.",
+        "commands": [
+          {
+            "id": "git.stash.push",
+            "name": "push",
+            "aliases": [
+              "save"
+            ],
+            "description": "Save local modifications to a new stash.",
+            "arguments": [
+              {
+                "id": "git.stash.push.pathspec",
+                "name": "PATHSPEC",
+                "repeated": true,
+                "schema": {
+                  "type": "path"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.stash.push.patch",
+                "names": [
+                  "-p",
+                  "--patch"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.stash.push.include-untracked",
+                "names": [
+                  "-u",
+                  "--include-untracked"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.stash.push.all",
+                "names": [
+                  "-a",
+                  "--all"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.stash.push.message",
+                "names": [
+                  "-m",
+                  "--message"
+                ],
+                "valueName": "MESSAGE",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.stash.list",
+            "name": "list",
+            "description": "List the stashes that you currently have."
+          },
+          {
+            "id": "git.stash.show",
+            "name": "show",
+            "description": "Show the changes recorded in the stash.",
+            "arguments": [
+              {
+                "id": "git.stash.show.stash",
+                "name": "STASH",
+                "schema": {
+                  "type": "string",
+                  "default": "stash@{0}"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.stash.pop",
+            "name": "pop",
+            "description": "Remove a single stashed state from the stash list and apply it on top of the current working tree."
+          },
+          {
+            "id": "git.stash.apply",
+            "name": "apply",
+            "description": "Apply a stash without removing it from the stash list."
+          },
+          {
+            "id": "git.stash.drop",
+            "name": "drop",
+            "description": "Remove a single stash from the stash list."
+          },
+          {
+            "id": "git.stash.clear",
+            "name": "clear",
+            "description": "Remove all stashed states."
+          }
+        ]
+      },
+      {
+        "id": "git.remote",
+        "name": "remote",
+        "description": "Manage set of tracked repositories.",
+        "commands": [
+          {
+            "id": "git.remote.add",
+            "name": "add",
+            "description": "Add a new remote repository.",
+            "arguments": [
+              {
+                "id": "git.remote.add.name",
+                "name": "NAME",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "id": "git.remote.add.url",
+                "name": "URL",
+                "required": true,
+                "schema": {
+                  "type": "url",
+                  "format": "git-url"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.remote.add.fetch",
+                "names": [
+                  "-f"
+                ],
+                "description": "Fetch the remote after adding it.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.remote.remove",
+            "name": "remove",
+            "aliases": [
+              "rm"
+            ],
+            "arguments": [
+              {
+                "id": "git.remote.remove.name",
+                "name": "NAME",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.remote.rename",
+            "name": "rename",
+            "arguments": [
+              {
+                "id": "git.remote.rename.old",
+                "name": "OLD",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "id": "git.remote.rename.new",
+                "name": "NEW",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.remote.get-url",
+            "name": "get-url",
+            "arguments": [
+              {
+                "id": "git.remote.get-url.name",
+                "name": "NAME",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.remote.show",
+            "name": "show",
+            "arguments": [
+              {
+                "id": "git.remote.show.name",
+                "name": "NAME",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "git.fetch",
+        "name": "fetch",
+        "description": "Download objects and refs from another repository.",
+        "arguments": [
+          {
+            "id": "git.fetch.repository",
+            "name": "REPOSITORY",
+            "schema": {
+              "type": "string",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          },
+          {
+            "id": "git.fetch.refspec",
+            "name": "REFSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.fetch.all",
+            "names": [
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.fetch.prune",
+            "names": [
+              "-p",
+              "--prune"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.fetch.tags",
+            "names": [
+              "--tags"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.fetch.no-tags",
+            "names": [
+              "--no-tags"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.fetch.depth",
+            "names": [
+              "--depth"
+            ],
+            "valueName": "DEPTH",
+            "schema": {
+              "type": "integer",
+              "min": 1
+            }
+          },
+          {
+            "id": "git.fetch.dry-run",
+            "names": [
+              "-n",
+              "--dry-run"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.pull",
+        "name": "pull",
+        "description": "Fetch from and integrate with another repository or a local branch.",
+        "arguments": [
+          {
+            "id": "git.pull.repository",
+            "name": "REPOSITORY",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.pull.refspec",
+            "name": "REFSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.pull.rebase",
+            "names": [
+              "-r",
+              "--rebase"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.pull.no-rebase",
+            "names": [
+              "--no-rebase"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.pull.no-commit",
+            "names": [
+              "--no-commit"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.pull.no-ff",
+            "names": [
+              "--no-ff"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.pull.ff-only",
+            "names": [
+              "--ff-only"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.push",
+        "name": "push",
+        "description": "Update remote refs along with associated objects.",
+        "arguments": [
+          {
+            "id": "git.push.repository",
+            "name": "REPOSITORY",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.push.refspec",
+            "name": "REFSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.push.all",
+            "names": [
+              "--all"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.prune",
+            "names": [
+              "--prune"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.delete",
+            "names": [
+              "--delete"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.tags",
+            "names": [
+              "--tags"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.force-with-lease",
+            "names": [
+              "--force-with-lease"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.set-upstream",
+            "names": [
+              "-u",
+              "--set-upstream"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.push.dry-run",
+            "names": [
+              "-n",
+              "--dry-run"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.tag",
+        "name": "tag",
+        "description": "Create, list, delete or verify a tag object.",
+        "arguments": [
+          {
+            "id": "git.tag.name",
+            "name": "TAG",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.tag.commit",
+            "name": "COMMIT",
+            "schema": {
+              "type": "string",
+              "default": "HEAD",
+              "completion": {
+                "type": "dynamic"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.tag.annotate",
+            "names": [
+              "-a",
+              "--annotate"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.tag.sign",
+            "names": [
+              "-s",
+              "--sign"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.tag.local-user",
+            "names": [
+              "-u",
+              "--local-user"
+            ],
+            "valueName": "KEYID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.tag.message",
+            "names": [
+              "-m",
+              "--message"
+            ],
+            "valueName": "MESSAGE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.tag.delete",
+            "names": [
+              "-d",
+              "--delete"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.tag.list",
+            "names": [
+              "-l",
+              "--list"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.tag.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.config",
+        "name": "config",
+        "description": "Get and set repository or global options.",
+        "arguments": [
+          {
+            "id": "git.config.name",
+            "name": "NAME",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.config.value",
+            "name": "VALUE",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.config.global",
+            "names": [
+              "--global"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.system",
+            "names": [
+              "--system"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.local",
+            "names": [
+              "--local"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.list",
+            "names": [
+              "--list",
+              "-l"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.get",
+            "names": [
+              "--get"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.unset",
+            "names": [
+              "--unset"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.config.edit",
+            "names": [
+              "--edit",
+              "-e"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.help",
+        "name": "help",
+        "description": "Display help information about Git.",
+        "arguments": [
+          {
+            "id": "git.help.action",
+            "name": "ACTION",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.grep",
+        "name": "grep",
+        "description": "Print lines matching a pattern.",
+        "arguments": [
+          {
+            "id": "git.grep.pattern",
+            "name": "PATTERN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.grep.pathspec",
+            "name": "PATHSPEC",
+            "repeated": true,
+            "schema": {
+              "type": "path"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.grep.ignore-case",
+            "names": [
+              "-i",
+              "--ignore-case"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.grep.line-number",
+            "names": [
+              "-n",
+              "--line-number"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.grep.invert",
+            "names": [
+              "-v",
+              "--invert-match"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.grep.count",
+            "names": [
+              "-c",
+              "--count"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.grep.files-with-matches",
+            "names": [
+              "-l",
+              "--files-with-matches"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.blame",
+        "name": "blame",
+        "description": "Show what revision and author last modified each line of a file.",
+        "arguments": [
+          {
+            "id": "git.blame.file",
+            "name": "FILE",
+            "required": true,
+            "schema": {
+              "type": "file",
+              "completion": {
+                "type": "file"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.blame.line",
+            "names": [
+              "-L"
+            ],
+            "valueName": "START,END",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.blame.ignore-rev",
+            "names": [
+              "--ignore-rev"
+            ],
+            "valueName": "REV",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "id": "git.blame.ignore-revs-file",
+            "names": [
+              "--ignore-revs-file"
+            ],
+            "valueName": "FILE",
+            "schema": {
+              "type": "file"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.clean",
+        "name": "clean",
+        "description": "Remove untracked files from the working tree.",
+        "options": [
+          {
+            "id": "git.clean.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clean.dry-run",
+            "names": [
+              "-n",
+              "--dry-run"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clean.interactive",
+            "names": [
+              "-i",
+              "--interactive"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clean.directories",
+            "names": [
+              "-d"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clean.ignored",
+            "names": [
+              "-x"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.clean.only-ignored",
+            "names": [
+              "-X"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.reflog",
+        "name": "reflog",
+        "description": "Manage reflog information.",
+        "commands": [
+          {
+            "id": "git.reflog.show",
+            "name": "show",
+            "arguments": [
+              {
+                "id": "git.reflog.show.ref",
+                "name": "REF",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.reflog.delete",
+            "name": "delete",
+            "arguments": [
+              {
+                "id": "git.reflog.delete.ref",
+                "name": "REF",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.reflog.expire",
+            "name": "expire",
+            "options": [
+              {
+                "id": "git.reflog.expire.all",
+                "names": [
+                  "--all"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.reflog.expire.expire",
+                "names": [
+                  "--expire"
+                ],
+                "valueName": "TIME",
+                "schema": {
+                  "type": "duration"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "git.worktree",
+        "name": "worktree",
+        "description": "Manage multiple working trees.",
+        "commands": [
+          {
+            "id": "git.worktree.add",
+            "name": "add",
+            "arguments": [
+              {
+                "id": "git.worktree.add.path",
+                "name": "PATH",
+                "required": true,
+                "schema": {
+                  "type": "directory"
+                }
+              },
+              {
+                "id": "git.worktree.add.commitish",
+                "name": "COMMITISH",
+                "schema": {
+                  "type": "string",
+                  "completion": {
+                    "type": "dynamic"
+                  }
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.worktree.add.detach",
+                "names": [
+                  "--detach"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.worktree.add.checkout",
+                "names": [
+                  "--checkout"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.worktree.list",
+            "name": "list"
+          },
+          {
+            "id": "git.worktree.lock",
+            "name": "lock",
+            "arguments": [
+              {
+                "id": "git.worktree.lock.path",
+                "name": "PATH",
+                "required": true,
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.worktree.unlock",
+            "name": "unlock",
+            "arguments": [
+              {
+                "id": "git.worktree.unlock.path",
+                "name": "PATH",
+                "required": true,
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.worktree.remove",
+            "name": "remove",
+            "arguments": [
+              {
+                "id": "git.worktree.remove.path",
+                "name": "PATH",
+                "required": true,
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.worktree.prune",
+            "name": "prune"
+          }
+        ]
+      },
+      {
+        "id": "git.bisect",
+        "name": "bisect",
+        "description": "Use binary search to find the commit that introduced a bug.",
+        "commands": [
+          {
+            "id": "git.bisect.start",
+            "name": "start",
+            "arguments": [
+              {
+                "id": "git.bisect.start.bad",
+                "name": "BAD",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "id": "git.bisect.start.good",
+                "name": "GOOD",
+                "repeated": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.bisect.good",
+            "name": "good",
+            "arguments": [
+              {
+                "id": "git.bisect.good.commit",
+                "name": "COMMIT",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.bisect.bad",
+            "name": "bad",
+            "arguments": [
+              {
+                "id": "git.bisect.bad.commit",
+                "name": "COMMIT",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.bisect.skip",
+            "name": "skip",
+            "arguments": [
+              {
+                "id": "git.bisect.skip.commit",
+                "name": "COMMIT",
+                "repeated": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.bisect.reset",
+            "name": "reset"
+          },
+          {
+            "id": "git.bisect.run",
+            "name": "run",
+            "arguments": [
+              {
+                "id": "git.bisect.run.command",
+                "name": "COMMAND",
+                "repeated": true,
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "git.submodule",
+        "name": "submodule",
+        "description": "Initialize, update or inspect submodules.",
+        "commands": [
+          {
+            "id": "git.submodule.add",
+            "name": "add",
+            "arguments": [
+              {
+                "id": "git.submodule.add.repository",
+                "name": "REPOSITORY",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "git-url"
+                }
+              },
+              {
+                "id": "git.submodule.add.path",
+                "name": "PATH",
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.submodule.add.branch",
+                "names": [
+                  "-b",
+                  "--branch"
+                ],
+                "valueName": "BRANCH",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.submodule.update",
+            "name": "update",
+            "arguments": [
+              {
+                "id": "git.submodule.update.path",
+                "name": "PATH",
+                "repeated": true,
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.submodule.update.init",
+                "names": [
+                  "--init"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.submodule.update.recursive",
+                "names": [
+                  "--recursive"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.submodule.update.remote",
+                "names": [
+                  "--remote"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.submodule.update.merge",
+                "names": [
+                  "--merge"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "git.submodule.update.rebase",
+                "names": [
+                  "--rebase"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.submodule.status",
+            "name": "status"
+          },
+          {
+            "id": "git.submodule.sync",
+            "name": "sync",
+            "options": [
+              {
+                "id": "git.submodule.sync.recursive",
+                "names": [
+                  "--recursive"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.submodule.deinit",
+            "name": "deinit",
+            "arguments": [
+              {
+                "id": "git.submodule.deinit.path",
+                "name": "PATH",
+                "repeated": true,
+                "schema": {
+                  "type": "directory"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.submodule.deinit.force",
+                "names": [
+                  "-f",
+                  "--force"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "git.archive",
+        "name": "archive",
+        "description": "Create an archive of files from a named tree.",
+        "arguments": [
+          {
+            "id": "git.archive.tree",
+            "name": "TREE",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.archive.format",
+            "names": [
+              "--format"
+            ],
+            "valueName": "FORMAT",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "tar"
+                },
+                {
+                  "value": "zip"
+                }
+              ]
+            }
+          },
+          {
+            "id": "git.archive.output",
+            "names": [
+              "-o",
+              "--output"
+            ],
+            "valueName": "FILE",
+            "schema": {
+              "type": "file"
+            }
+          },
+          {
+            "id": "git.archive.prefix",
+            "names": [
+              "--prefix"
+            ],
+            "valueName": "PREFIX",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.format-patch",
+        "name": "format-patch",
+        "description": "Prepare patches for e-mail submission.",
+        "arguments": [
+          {
+            "id": "git.format-patch.revision-range",
+            "name": "REVISION-RANGE",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.format-patch.output-directory",
+            "names": [
+              "-o",
+              "--output-directory"
+            ],
+            "valueName": "DIRECTORY",
+            "schema": {
+              "type": "directory"
+            }
+          },
+          {
+            "id": "git.format-patch.numbered",
+            "names": [
+              "-n",
+              "--numbered"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.format-patch.cover-letter",
+            "names": [
+              "--cover-letter"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.format-patch.thread",
+            "names": [
+              "--thread"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.apply",
+        "name": "apply",
+        "description": "Apply a patch to files and/or to the index.",
+        "arguments": [
+          {
+            "id": "git.apply.patch",
+            "name": "PATCH",
+            "repeated": true,
+            "required": true,
+            "schema": {
+              "type": "file"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "git.apply.check",
+            "names": [
+              "--check"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.apply.index",
+            "names": [
+              "--index"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.apply.cached",
+            "names": [
+              "--cached"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.apply.reverse",
+            "names": [
+              "-R",
+              "--reverse"
+            ],
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "git.apply.whitespace",
+            "names": [
+              "--whitespace"
+            ],
+            "valueName": "ACTION",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "git.notes",
+        "name": "notes",
+        "description": "Add or inspect object notes.",
+        "commands": [
+          {
+            "id": "git.notes.list",
+            "name": "list"
+          },
+          {
+            "id": "git.notes.show",
+            "name": "show",
+            "arguments": [
+              {
+                "id": "git.notes.show.object",
+                "name": "OBJECT",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.notes.add",
+            "name": "add",
+            "arguments": [
+              {
+                "id": "git.notes.add.object",
+                "name": "OBJECT",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "git.notes.add.message",
+                "names": [
+                  "-m",
+                  "--message"
+                ],
+                "valueName": "MESSAGE",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "id": "git.notes.add.force",
+                "names": [
+                  "-f",
+                  "--force"
+                ],
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "git.notes.remove",
+            "name": "remove",
+            "arguments": [
+              {
+                "id": "git.notes.remove.object",
+                "name": "OBJECT",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "git.maintenance",
+        "name": "maintenance",
+        "description": "Run tasks to optimize Git repositories.",
+        "commands": [
+          {
+            "id": "git.maintenance.start",
+            "name": "start"
+          },
+          {
+            "id": "git.maintenance.stop",
+            "name": "stop"
+          },
+          {
+            "id": "git.maintenance.run",
+            "name": "run",
+            "options": [
+              {
+                "id": "git.maintenance.run.task",
+                "names": [
+                  "--task"
+                ],
+                "valueName": "TASK",
+                "schema": {
+                  "type": "enum",
+                  "choices": [
+                    {
+                      "value": "gc"
+                    },
+                    {
+                      "value": "commit-graph"
+                    },
+                    {
+                      "value": "prefetch"
+                    },
+                    {
+                      "value": "loose-objects"
+                    },
+                    {
+                      "value": "incremental-repack"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0"
+}

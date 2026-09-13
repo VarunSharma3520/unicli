@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "packages": [
+    {
+      "name": "git",
+      "version": "1.0.0",
+      "description": "Git CLI definition"
+    },
+    {
+      "name": "docker",
+      "version": "1.0.0",
+      "description": "Docker CLI definition"
+    },
+    {
+      "name": "kubectl",
+      "version": "1.0.0",
+      "description": "Kubernetes CLI definition"
+    },
+    {
+      "name": "nmap",
+      "version": "1.0.0",
+      "description": "Nmap network scanner CLI definition"
+    },
+    {
+      "name": "aws",
+      "version": "1.0.0",
+      "description": "AWS CLI definition"
+    },
+    {
+      "name": "gh",
+      "version": "1.0.0",
+      "description": "GitHub CLI definition"
+    }
+  ]
+}

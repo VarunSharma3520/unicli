@@ -1,0 +1,7 @@
+{
+  "name": "gh",
+  "version": "1.0.0",
+  "description": "GitHub CLI definition",
+  "ir": "ir.json",
+  "author": "varun sharma"
+}

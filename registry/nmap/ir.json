@@ -1,0 +1,274 @@
+{
+  "id": "nmap",
+  "name": "nmap",
+  "description": "Nmap network scanner CLI definition",
+  "root": {
+    "id": "nmap",
+    "name": "nmap",
+    "description": "Network exploration and security auditing.",
+    "commands": [
+      {
+        "id": "nmap.scan",
+        "name": "scan",
+        "description": "Scan targets.",
+        "arguments": [
+          {
+            "id": "nmap.scan.target",
+            "name": "target",
+            "description": "Target host, network, or range.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "repeated": true
+          }
+        ],
+        "options": [
+          {
+            "id": "nmap.scan.syn",
+            "names": [
+              "-sS"
+            ],
+            "description": "TCP SYN scan (stealthy, needs root).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.connect",
+            "names": [
+              "-sT"
+            ],
+            "description": "TCP connect scan (no root needed).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.udp",
+            "names": [
+              "-sU"
+            ],
+            "description": "UDP scan.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.ping",
+            "names": [
+              "-sn"
+            ],
+            "description": "Ping scan: host discovery only, no port scan.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.version",
+            "names": [
+              "-sV"
+            ],
+            "description": "Probe open ports for service/version info.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.os",
+            "names": [
+              "-O"
+            ],
+            "description": "Enable OS detection.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.aggressive",
+            "names": [
+              "-A"
+            ],
+            "description": "Aggressive: OS detection, versions, scripts, traceroute.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.scripts",
+            "names": [
+              "-sC"
+            ],
+            "description": "Run default NSE scripts.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.script",
+            "names": [
+              "--script"
+            ],
+            "description": "Run NSE scripts by name/category.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "SCRIPT"
+          },
+          {
+            "id": "nmap.scan.ports",
+            "names": [
+              "-p"
+            ],
+            "description": "Only scan given ports, e.g. 22,80,8000-8100.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "PORTS"
+          },
+          {
+            "id": "nmap.scan.fast",
+            "names": [
+              "-F"
+            ],
+            "description": "Fast mode: scan fewer ports.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.topports",
+            "names": [
+              "--top-ports"
+            ],
+            "description": "Scan the N most common ports.",
+            "schema": {
+              "type": "integer"
+            },
+            "valueName": "N"
+          },
+          {
+            "id": "nmap.scan.timing",
+            "names": [
+              "-T"
+            ],
+            "description": "Timing template: 0 paranoid .. 5 insane.",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                }
+              ],
+              "default": "3"
+            },
+            "valueName": "LEVEL"
+          },
+          {
+            "id": "nmap.scan.noping",
+            "names": [
+              "-Pn"
+            ],
+            "description": "Skip discovery; treat all hosts as online.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.nodns",
+            "names": [
+              "-n"
+            ],
+            "description": "Never resolve DNS names.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.open",
+            "names": [
+              "--open"
+            ],
+            "description": "Show only open (or possibly open) ports.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "nmap.scan.outnormal",
+            "names": [
+              "-oN"
+            ],
+            "description": "Save normal output to file.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "nmap.scan.outxml",
+            "names": [
+              "-oX"
+            ],
+            "description": "Save XML output to file.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "nmap.scan.input",
+            "names": [
+              "-iL"
+            ],
+            "description": "Read targets from a file.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "nmap.scan.exclude",
+            "names": [
+              "--exclude"
+            ],
+            "description": "Exclude hosts/networks.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "HOSTS"
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0",
+  "longDescription": "Nmap ('Network Mapper') scans hosts and networks for open ports, services, and OS fingerprints.",
+  "globalOptions": [
+    {
+      "id": "nmap.version",
+      "names": [
+        "--version"
+      ],
+      "description": "Show version and exit.",
+      "schema": {
+        "type": "boolean"
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "id": "docker",
+  "name": "docker",
+  "description": "A tool for running containers.",
+  "longDescription": "Docker is a platform for developing, shipping, and running applications in containers.",
+  "metadata": {
+    "author": "Docker Inc.",
+    "homepage": "https://www.docker.com",
+    "documentation": {
+      "url": "https://docs.docker.com/reference/cli/docker/"
+    },
+    "source": {
+      "type": "manual",
+      "adapter": "docker"
+    }
+  },
+  "globalOptions": [
+    {
+      "id": "docker.global.version",
+      "names": [
+        "--version"
+      ],
+      "description": "Print version information and quit.",
+      "schema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "docker.global.help",
+      "names": [
+        "--help"
+      ],
+      "description": "Print usage.",
+      "schema": {
+        "type": "boolean"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "name": "DOCKER_HOST",
+      "description": "Daemon socket or TCP address to connect to.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "root": {
+    "id": "docker",
+    "name": "docker",
+    "commands": [
+      {
+        "id": "docker.run",
+        "name": "run",
+        "description": "Run a command in a new container.",
+        "arguments": [
+          {
+            "id": "docker.run.image",
+            "name": "IMAGE",
+            "description": "Image to run.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          },
+          {
+            "id": "docker.run.command",
+            "name": "COMMAND",
+            "description": "Command to execute inside the container.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "position": 1
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.run.detach",
+            "names": [
+              "-d",
+              "--detach"
+            ],
+            "description": "Run in background, print container ID.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.run.name",
+            "names": [
+              "--name"
+            ],
+            "description": "Assign a name to the container.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "NAME"
+          },
+          {
+            "id": "docker.run.publish",
+            "names": [
+              "-p",
+              "--publish"
+            ],
+            "description": "Publish a container port to the host.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "HOST:CONTAINER"
+          },
+          {
+            "id": "docker.run.env",
+            "names": [
+              "-e",
+              "--env"
+            ],
+            "description": "Set environment variables.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "KEY=VALUE"
+          },
+          {
+            "id": "docker.run.interactive",
+            "names": [
+              "-i",
+              "--interactive"
+            ],
+            "description": "Keep STDIN open even if not attached.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.run.tty",
+            "names": [
+              "-t",
+              "--tty"
+            ],
+            "description": "Allocate a pseudo-TTY.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.run.rm",
+            "names": [
+              "--rm"
+            ],
+            "description": "Remove container when it exits.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.run.volume",
+            "names": [
+              "-v",
+              "--volume"
+            ],
+            "description": "Bind mount a volume.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "SRC:DST"
+          }
+        ]
+      },
+      {
+        "id": "docker.exec",
+        "name": "exec",
+        "description": "Execute a command in a running container.",
+        "arguments": [
+          {
+            "id": "docker.exec.container",
+            "name": "CONTAINER",
+            "description": "Container to execute in.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          },
+          {
+            "id": "docker.exec.command",
+            "name": "COMMAND",
+            "description": "Command to execute.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 1
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.exec.interactive",
+            "names": [
+              "-i",
+              "--interactive"
+            ],
+            "description": "Keep STDIN open.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.exec.tty",
+            "names": [
+              "-t",
+              "--tty"
+            ],
+            "description": "Allocate a pseudo-TTY.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.exec.detach",
+            "names": [
+              "-d",
+              "--detach"
+            ],
+            "description": "Run command in the background.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "docker.ps",
+        "name": "ps",
+        "description": "List containers.",
+        "options": [
+          {
+            "id": "docker.ps.all",
+            "names": [
+              "-a",
+              "--all"
+            ],
+            "description": "Show all containers.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.ps.quiet",
+            "names": [
+              "-q",
+              "--quiet"
+            ],
+            "description": "Only display container IDs.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.ps.format",
+            "names": [
+              "--format"
+            ],
+            "description": "Format output with a template.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "string"
+          }
+        ]
+      },
+      {
+        "id": "docker.images",
+        "name": "images",
+        "description": "List images.",
+        "options": [
+          {
+            "id": "docker.images.quiet",
+            "names": [
+              "-q",
+              "--quiet"
+            ],
+            "description": "Only show image IDs.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.images.format",
+            "names": [
+              "--format"
+            ],
+            "description": "Format output with a template.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "string"
+          }
+        ]
+      },
+      {
+        "id": "docker.build",
+        "name": "build",
+        "description": "Build an image from a Dockerfile.",
+        "arguments": [
+          {
+            "id": "docker.build.path",
+            "name": "PATH",
+            "description": "Build context path.",
+            "required": false,
+            "schema": {
+              "type": "directory",
+              "default": "."
+            },
+            "position": 0
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.build.tag",
+            "names": [
+              "-t",
+              "--tag"
+            ],
+            "description": "Name and tag for the image.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "string"
+          },
+          {
+            "id": "docker.build.file",
+            "names": [
+              "-f",
+              "--file"
+            ],
+            "description": "Name of the Dockerfile.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "string"
+          },
+          {
+            "id": "docker.build.no-cache",
+            "names": [
+              "--no-cache"
+            ],
+            "description": "Do not use cache.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "docker.pull",
+        "name": "pull",
+        "description": "Download an image from a registry.",
+        "arguments": [
+          {
+            "id": "docker.pull.ref",
+            "name": "REF",
+            "description": "Image reference to pull.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          }
+        ]
+      },
+      {
+        "id": "docker.push",
+        "name": "push",
+        "description": "Upload an image to a registry.",
+        "arguments": [
+          {
+            "id": "docker.push.ref",
+            "name": "REF",
+            "description": "Image reference to push.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          }
+        ]
+      },
+      {
+        "id": "docker.logs",
+        "name": "logs",
+        "description": "Fetch the logs of a container.",
+        "arguments": [
+          {
+            "id": "docker.logs.container",
+            "name": "CONTAINER",
+            "description": "Container to fetch logs from.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.logs.follow",
+            "names": [
+              "-f",
+              "--follow"
+            ],
+            "description": "Follow log output.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.logs.tail",
+            "names": [
+              "--tail"
+            ],
+            "description": "Lines to show from the end.",
+            "schema": {
+              "type": "integer"
+            },
+            "valueName": "string"
+          }
+        ]
+      },
+      {
+        "id": "docker.stop",
+        "name": "stop",
+        "description": "Stop one or more running containers.",
+        "arguments": [
+          {
+            "id": "docker.stop.containers",
+            "name": "CONTAINER",
+            "description": "Containers to stop.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.stop.time",
+            "names": [
+              "-t",
+              "--time"
+            ],
+            "description": "Seconds to wait before killing.",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "valueName": "SECONDS"
+          }
+        ]
+      },
+      {
+        "id": "docker.rm",
+        "name": "rm",
+        "description": "Remove one or more containers.",
+        "arguments": [
+          {
+            "id": "docker.rm.containers",
+            "name": "CONTAINER",
+            "description": "Containers to remove.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "position": 0
+          }
+        ],
+        "options": [
+          {
+            "id": "docker.rm.force",
+            "names": [
+              "-f",
+              "--force"
+            ],
+            "description": "Force removal of a running container.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "docker.rm.volumes",
+            "names": [
+              "-v",
+              "--volumes"
+            ],
+            "description": "Remove anonymous volumes.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "docker.version",
+        "name": "version",
+        "description": "Show the Docker version information.",
+        "options": [
+          {
+            "id": "docker.version.format",
+            "names": [
+              "--format"
+            ],
+            "description": "Format output with a template.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0"
+}

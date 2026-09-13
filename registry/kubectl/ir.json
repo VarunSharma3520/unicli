@@ -1,0 +1,593 @@
+{
+  "id": "kubectl",
+  "name": "kubectl",
+  "description": "Kubernetes CLI definition",
+  "root": {
+    "id": "kubectl",
+    "name": "kubectl",
+    "description": "Control Kubernetes clusters.",
+    "commands": [
+      {
+        "id": "kubectl.get",
+        "name": "get",
+        "description": "List resources.",
+        "arguments": [
+          {
+            "id": "kubectl.get.resource",
+            "name": "resource",
+            "description": "Resource, e.g. pods, deploy/myapp.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "options": [
+          {
+            "id": "kubectl.get.output",
+            "names": [
+              "-o",
+              "--output"
+            ],
+            "description": "Output format.",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "json"
+                },
+                {
+                  "value": "yaml"
+                },
+                {
+                  "value": "wide"
+                },
+                {
+                  "value": "name"
+                }
+              ]
+            },
+            "valueName": "FORMAT"
+          },
+          {
+            "id": "kubectl.get.allns",
+            "names": [
+              "-A",
+              "--all-namespaces"
+            ],
+            "description": "List across all namespaces.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.get.watch",
+            "names": [
+              "-w",
+              "--watch"
+            ],
+            "description": "Watch for changes.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.get.selector",
+            "names": [
+              "-l",
+              "--selector"
+            ],
+            "description": "Label selector.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "SELECTOR"
+          },
+          {
+            "id": "kubectl.get.nolabels",
+            "names": [
+              "--show-labels"
+            ],
+            "description": "Show labels as last column.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.get.noheaders",
+            "names": [
+              "--no-headers"
+            ],
+            "description": "Omit the header row.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kubectl.describe",
+        "name": "describe",
+        "description": "Show details of a resource.",
+        "arguments": [
+          {
+            "id": "kubectl.describe.resource",
+            "name": "resource",
+            "description": "Resource, e.g. pods, deploy/myapp.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "options": [
+          {
+            "id": "kubectl.describe.events",
+            "names": [
+              "--show-events"
+            ],
+            "description": "Include events.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kubectl.logs",
+        "name": "logs",
+        "description": "Print pod logs.",
+        "arguments": [
+          {
+            "id": "kubectl.logs.pod",
+            "name": "pod",
+            "description": "Pod name.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "options": [
+          {
+            "id": "kubectl.logs.follow",
+            "names": [
+              "-f",
+              "--follow"
+            ],
+            "description": "Stream logs.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.logs.tail",
+            "names": [
+              "--tail"
+            ],
+            "description": "Lines of recent log to show.",
+            "schema": {
+              "type": "integer"
+            },
+            "valueName": "LINES"
+          },
+          {
+            "id": "kubectl.logs.container",
+            "names": [
+              "-c",
+              "--container"
+            ],
+            "description": "Container name.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "CONTAINER"
+          },
+          {
+            "id": "kubectl.logs.prev",
+            "names": [
+              "-p",
+              "--previous"
+            ],
+            "description": "Show previous terminated container logs.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.logs.ts",
+            "names": [
+              "--timestamps"
+            ],
+            "description": "Include timestamps.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kubectl.exec",
+        "name": "exec",
+        "description": "Execute a command in a container.",
+        "arguments": [
+          {
+            "id": "kubectl.exec.pod",
+            "name": "pod",
+            "description": "Pod name.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "options": [
+          {
+            "id": "kubectl.exec.stdin",
+            "names": [
+              "-i",
+              "--stdin"
+            ],
+            "description": "Attach stdin.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.exec.tty",
+            "names": [
+              "-t",
+              "--tty"
+            ],
+            "description": "Allocate a TTY.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.exec.container",
+            "names": [
+              "-c",
+              "--container"
+            ],
+            "description": "Container name.",
+            "schema": {
+              "type": "string"
+            },
+            "valueName": "CONTAINER"
+          }
+        ]
+      },
+      {
+        "id": "kubectl.apply",
+        "name": "apply",
+        "description": "Apply a configuration to a resource.",
+        "options": [
+          {
+            "id": "kubectl.apply.file",
+            "names": [
+              "-f",
+              "--filename"
+            ],
+            "description": "File or directory to apply.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "kubectl.apply.dryrun",
+            "names": [
+              "--dry-run"
+            ],
+            "description": "Dry run mode.",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "client"
+                },
+                {
+                  "value": "server"
+                }
+              ]
+            },
+            "valueName": "MODE"
+          },
+          {
+            "id": "kubectl.apply.validate",
+            "names": [
+              "--validate"
+            ],
+            "description": "Validate against the schema.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      {
+        "id": "kubectl.delete",
+        "name": "delete",
+        "description": "Delete resources.",
+        "arguments": [
+          {
+            "id": "kubectl.delete.resource",
+            "name": "resource",
+            "description": "Resource to delete.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "kubectl.delete.file",
+            "names": [
+              "-f",
+              "--filename"
+            ],
+            "description": "File containing resources to delete.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "kubectl.delete.force",
+            "names": [
+              "--force"
+            ],
+            "description": "Force immediate deletion.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "id": "kubectl.delete.grace",
+            "names": [
+              "--grace-period"
+            ],
+            "description": "Seconds to wait before force-kill.",
+            "schema": {
+              "type": "integer"
+            },
+            "valueName": "SECONDS"
+          }
+        ]
+      },
+      {
+        "id": "kubectl.create",
+        "name": "create",
+        "description": "Create a resource from a file.",
+        "options": [
+          {
+            "id": "kubectl.create.file",
+            "names": [
+              "-f",
+              "--filename"
+            ],
+            "description": "File to create from.",
+            "schema": {
+              "type": "file"
+            },
+            "valueName": "FILE"
+          },
+          {
+            "id": "kubectl.create.dryrun",
+            "names": [
+              "--dry-run"
+            ],
+            "description": "Dry run mode.",
+            "schema": {
+              "type": "enum",
+              "choices": [
+                {
+                  "value": "client"
+                },
+                {
+                  "value": "server"
+                }
+              ]
+            },
+            "valueName": "MODE"
+          }
+        ]
+      },
+      {
+        "id": "kubectl.rollout",
+        "name": "rollout",
+        "description": "Manage rollouts.",
+        "commands": [
+          {
+            "id": "kubectl.rollout.status",
+            "name": "status",
+            "description": "Show rollout status.",
+            "arguments": [
+              {
+                "id": "kubectl.rollout.status.resource",
+                "name": "resource",
+                "description": "Resource, e.g. pods, deploy/myapp.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "kubectl.rollout.restart",
+            "name": "restart",
+            "description": "Restart a rollout.",
+            "arguments": [
+              {
+                "id": "kubectl.rollout.restart.resource",
+                "name": "resource",
+                "description": "Resource, e.g. pods, deploy/myapp.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kubectl.portforward",
+        "name": "port-forward",
+        "description": "Forward local ports to a pod.",
+        "arguments": [
+          {
+            "id": "kubectl.portforward.resource",
+            "name": "resource",
+            "description": "Pod, e.g. pod/mypod.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "id": "kubectl.portforward.ports",
+            "name": "ports",
+            "description": "Port mapping, e.g. 8080:80.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "repeated": true
+          }
+        ]
+      },
+      {
+        "id": "kubectl.top",
+        "name": "top",
+        "description": "Show resource usage.",
+        "commands": [
+          {
+            "id": "kubectl.top.pod",
+            "name": "pod",
+            "description": "Pod metrics.",
+            "options": [
+              {
+                "id": "kubectl.top.pod.selector",
+                "names": [
+                  "-l",
+                  "--selector"
+                ],
+                "description": "Label selector.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "SELECTOR"
+              },
+              {
+                "id": "kubectl.top.pod.containers",
+                "names": [
+                  "--containers"
+                ],
+                "description": "Per-container metrics.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "kubectl.top.node",
+            "name": "node",
+            "description": "Node metrics."
+          }
+        ]
+      },
+      {
+        "id": "kubectl.config",
+        "name": "config",
+        "description": "Manage kubeconfig.",
+        "commands": [
+          {
+            "id": "kubectl.config.use",
+            "name": "use-context",
+            "description": "Switch context.",
+            "arguments": [
+              {
+                "id": "kubectl.config.use.name",
+                "name": "name",
+                "description": "Context name.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "kubectl.config.get",
+            "name": "get-contexts",
+            "description": "List contexts."
+          },
+          {
+            "id": "kubectl.config.current",
+            "name": "current-context",
+            "description": "Show current context."
+          }
+        ]
+      },
+      {
+        "id": "kubectl.version",
+        "name": "version",
+        "description": "Print version info.",
+        "options": [
+          {
+            "id": "kubectl.version.client",
+            "names": [
+              "--client"
+            ],
+            "description": "Client version only.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0",
+  "longDescription": "kubectl controls Kubernetes clusters: inspect workloads, read logs, exec into pods, apply manifests.",
+  "globalOptions": [
+    {
+      "id": "kubectl.kubeconfig",
+      "names": [
+        "--kubeconfig"
+      ],
+      "description": "Path to the kubeconfig file.",
+      "schema": {
+        "type": "file"
+      },
+      "valueName": "FILE"
+    },
+    {
+      "id": "kubectl.namespace",
+      "names": [
+        "-n",
+        "--namespace"
+      ],
+      "description": "Namespace scope for the request.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "NAMESPACE"
+    },
+    {
+      "id": "kubectl.context",
+      "names": [
+        "--context"
+      ],
+      "description": "Kubeconfig context to use.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "CONTEXT"
+    }
+  ]
+}

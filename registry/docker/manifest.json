@@ -1,0 +1,7 @@
+{
+  "name": "docker",
+  "version": "1.0.0",
+  "description": "docker CLI definition",
+  "ir": "ir.json",
+  "author":"varun sharma"
+}

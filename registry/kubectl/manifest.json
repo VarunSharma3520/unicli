@@ -1,0 +1,7 @@
+{
+  "name": "kubectl",
+  "version": "1.0.0",
+  "description": "Kubernetes CLI definition",
+  "ir": "ir.json",
+  "author": "varun sharma"
+}

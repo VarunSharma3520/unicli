@@ -1,0 +1,441 @@
+{
+  "id": "aws",
+  "name": "aws",
+  "description": "AWS CLI definition",
+  "root": {
+    "id": "aws",
+    "name": "aws",
+    "description": "Unified tool for AWS services.",
+    "commands": [
+      {
+        "id": "aws.ec2",
+        "name": "ec2",
+        "description": "EC2 operations.",
+        "commands": [
+          {
+            "id": "aws.ec2.desc",
+            "name": "describe-instances",
+            "description": "Describe EC2 instances.",
+            "options": [
+              {
+                "id": "aws.ec2.desc.ids",
+                "names": [
+                  "--instance-ids"
+                ],
+                "description": "Instance IDs.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "IDS"
+              },
+              {
+                "id": "aws.ec2.desc.filters",
+                "names": [
+                  "--filters"
+                ],
+                "description": "Filters, e.g. Name=...,Values=....",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "FILTERS"
+              }
+            ]
+          },
+          {
+            "id": "aws.ec2.start",
+            "name": "start-instances",
+            "description": "Start stopped instances.",
+            "arguments": [
+              {
+                "id": "aws.ec2.start.ids",
+                "name": "instance-ids",
+                "description": "Instance ID(s).",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "repeated": true
+              }
+            ]
+          },
+          {
+            "id": "aws.ec2.stop",
+            "name": "stop-instances",
+            "description": "Stop running instances.",
+            "arguments": [
+              {
+                "id": "aws.ec2.stop.ids",
+                "name": "instance-ids",
+                "description": "Instance ID(s).",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "repeated": true
+              }
+            ]
+          },
+          {
+            "id": "aws.ec2.reboot",
+            "name": "reboot-instances",
+            "description": "Reboot instances.",
+            "arguments": [
+              {
+                "id": "aws.ec2.reboot.ids",
+                "name": "instance-ids",
+                "description": "Instance ID(s).",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "repeated": true
+              }
+            ]
+          },
+          {
+            "id": "aws.ec2.term",
+            "name": "terminate-instances",
+            "description": "Terminate instances.",
+            "arguments": [
+              {
+                "id": "aws.ec2.term.ids",
+                "name": "instance-ids",
+                "description": "Instance ID(s).",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "repeated": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aws.s3",
+        "name": "s3",
+        "description": "S3 operations.",
+        "commands": [
+          {
+            "id": "aws.s3.ls",
+            "name": "ls",
+            "description": "List buckets or objects.",
+            "arguments": [
+              {
+                "id": "aws.s3.ls.path",
+                "name": "path",
+                "description": "s3://bucket/prefix or empty for buckets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "id": "aws.s3.cp",
+            "name": "cp",
+            "description": "Copy files to/from S3.",
+            "arguments": [
+              {
+                "id": "aws.s3.cp.src",
+                "name": "source",
+                "description": "Source path.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              },
+              {
+                "id": "aws.s3.cp.dst",
+                "name": "dest",
+                "description": "Destination path.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "aws.s3.cp.rec",
+                "names": [
+                  "--recursive"
+                ],
+                "description": "Copy directories recursively.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "aws.s3.cp.excl",
+                "names": [
+                  "--exclude"
+                ],
+                "description": "Exclude pattern.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "PATTERN"
+              }
+            ]
+          },
+          {
+            "id": "aws.s3.sync",
+            "name": "sync",
+            "description": "Sync directories with S3.",
+            "arguments": [
+              {
+                "id": "aws.s3.sync.src",
+                "name": "source",
+                "description": "Source path.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              },
+              {
+                "id": "aws.s3.sync.dst",
+                "name": "dest",
+                "description": "Destination path.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "aws.s3.sync.delete",
+                "names": [
+                  "--delete"
+                ],
+                "description": "Delete dest files missing at source.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "aws.s3.sync.excl",
+                "names": [
+                  "--exclude"
+                ],
+                "description": "Exclude pattern.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "PATTERN"
+              }
+            ]
+          },
+          {
+            "id": "aws.s3.mb",
+            "name": "mb",
+            "description": "Create a bucket.",
+            "arguments": [
+              {
+                "id": "aws.s3.mb.bucket",
+                "name": "bucket",
+                "description": "s3://bucket-name.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "aws.s3.rb",
+            "name": "rb",
+            "description": "Delete a bucket.",
+            "arguments": [
+              {
+                "id": "aws.s3.rb.bucket",
+                "name": "bucket",
+                "description": "s3://bucket-name.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "aws.s3.rb.force",
+                "names": [
+                  "--force"
+                ],
+                "description": "Delete all objects first.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "aws.s3.rm",
+            "name": "rm",
+            "description": "Delete S3 objects.",
+            "arguments": [
+              {
+                "id": "aws.s3.rm.path",
+                "name": "path",
+                "description": "s3://bucket/key.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "aws.s3.rm.rec",
+                "names": [
+                  "--recursive"
+                ],
+                "description": "Delete recursively.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aws.iam",
+        "name": "iam",
+        "description": "IAM operations.",
+        "commands": [
+          {
+            "id": "aws.iam.list",
+            "name": "list-users",
+            "description": "List IAM users.",
+            "options": [
+              {
+                "id": "aws.iam.list.path",
+                "names": [
+                  "--path-prefix"
+                ],
+                "description": "Filter by path prefix.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "PREFIX"
+              }
+            ]
+          },
+          {
+            "id": "aws.iam.get",
+            "name": "get-user",
+            "description": "Show an IAM user.",
+            "options": [
+              {
+                "id": "aws.iam.get.name",
+                "names": [
+                  "--user-name"
+                ],
+                "description": "User name.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "NAME"
+              }
+            ]
+          },
+          {
+            "id": "aws.iam.create",
+            "name": "create-user",
+            "description": "Create an IAM user.",
+            "options": [
+              {
+                "id": "aws.iam.create.name",
+                "names": [
+                  "--user-name"
+                ],
+                "description": "User name.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "NAME"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aws.sts",
+        "name": "sts",
+        "description": "Security Token Service.",
+        "commands": [
+          {
+            "id": "aws.sts.whoami",
+            "name": "get-caller-identity",
+            "description": "Show current caller identity."
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0",
+  "longDescription": "AWS CLI v2: EC2, S3, IAM, and STS coverage with profile/region/output globals.",
+  "globalOptions": [
+    {
+      "id": "aws.profile",
+      "names": [
+        "--profile"
+      ],
+      "description": "Named profile from ~/.aws/config.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "PROFILE"
+    },
+    {
+      "id": "aws.region",
+      "names": [
+        "--region"
+      ],
+      "description": "AWS region, e.g. us-east-1.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "REGION"
+    },
+    {
+      "id": "aws.output",
+      "names": [
+        "--output"
+      ],
+      "description": "Output format.",
+      "schema": {
+        "type": "enum",
+        "choices": [
+          {
+            "value": "json"
+          },
+          {
+            "value": "text"
+          },
+          {
+            "value": "table"
+          },
+          {
+            "value": "yaml"
+          }
+        ]
+      },
+      "valueName": "FORMAT"
+    },
+    {
+      "id": "aws.query",
+      "names": [
+        "--query"
+      ],
+      "description": "JMESPath query to filter output.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "QUERY"
+    }
+  ]
+}

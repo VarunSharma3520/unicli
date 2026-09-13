@@ -1,0 +1,963 @@
+{
+  "id": "gh",
+  "name": "gh",
+  "description": "GitHub CLI definition",
+  "root": {
+    "id": "gh",
+    "name": "gh",
+    "description": "Work with GitHub from the terminal.",
+    "commands": [
+      {
+        "id": "gh.repo",
+        "name": "repo",
+        "description": "Repositories.",
+        "commands": [
+          {
+            "id": "gh.repo.view",
+            "name": "view",
+            "description": "View a repository.",
+            "arguments": [
+              {
+                "id": "gh.repo.view.repo",
+                "name": "repo",
+                "description": "[HOST/]OWNER/REPO.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.repo.view.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.repo.view.branch",
+                "names": [
+                  "-b",
+                  "--branch"
+                ],
+                "description": "View a branch.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "BRANCH"
+              }
+            ]
+          },
+          {
+            "id": "gh.repo.clone",
+            "name": "clone",
+            "description": "Clone a repository.",
+            "arguments": [
+              {
+                "id": "gh.repo.clone.repo",
+                "name": "repo",
+                "description": "OWNER/REPO or URL.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "gh.repo.fork",
+            "name": "fork",
+            "description": "Fork a repository.",
+            "arguments": [
+              {
+                "id": "gh.repo.fork.repo",
+                "name": "repo",
+                "description": "OWNER/REPO.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.repo.fork.clone",
+                "names": [
+                  "--clone"
+                ],
+                "description": "Clone the fork too.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.repo.fork.remote",
+                "names": [
+                  "--remote"
+                ],
+                "description": "Add upstream remote.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.repo.create",
+            "name": "create",
+            "description": "Create a repository.",
+            "arguments": [
+              {
+                "id": "gh.repo.create.name",
+                "name": "name",
+                "description": "Repository name.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.repo.create.public",
+                "names": [
+                  "--public"
+                ],
+                "description": "Public repo.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.repo.create.private",
+                "names": [
+                  "--private"
+                ],
+                "description": "Private repo.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.repo.create.clone",
+                "names": [
+                  "--clone"
+                ],
+                "description": "Clone after creation.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.repo.create.desc",
+                "names": [
+                  "-d",
+                  "--description"
+                ],
+                "description": "Description.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gh.pr",
+        "name": "pr",
+        "description": "Pull requests.",
+        "commands": [
+          {
+            "id": "gh.pr.list",
+            "name": "list",
+            "description": "List pull requests.",
+            "options": [
+              {
+                "id": "gh.pr.list.state",
+                "names": [
+                  "--state"
+                ],
+                "description": "Filter by state.",
+                "schema": {
+                  "type": "enum",
+                  "choices": [
+                    {
+                      "value": "open"
+                    },
+                    {
+                      "value": "closed"
+                    },
+                    {
+                      "value": "merged"
+                    },
+                    {
+                      "value": "all"
+                    }
+                  ],
+                  "default": "open"
+                },
+                "valueName": "STATE"
+              },
+              {
+                "id": "gh.pr.list.author",
+                "names": [
+                  "--author"
+                ],
+                "description": "Filter by author.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "USER"
+              },
+              {
+                "id": "gh.pr.list.label",
+                "names": [
+                  "-l",
+                  "--label"
+                ],
+                "description": "Filter by label.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "LABEL"
+              },
+              {
+                "id": "gh.pr.list.limit",
+                "names": [
+                  "--limit"
+                ],
+                "description": "Max number to fetch.",
+                "schema": {
+                  "type": "integer",
+                  "default": 30
+                },
+                "valueName": "N"
+              },
+              {
+                "id": "gh.pr.list.search",
+                "names": [
+                  "-s",
+                  "--search"
+                ],
+                "description": "Search query.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "QUERY"
+              }
+            ]
+          },
+          {
+            "id": "gh.pr.view",
+            "name": "view",
+            "description": "View a pull request.",
+            "arguments": [
+              {
+                "id": "gh.pr.view.num",
+                "name": "number",
+                "description": "PR number or URL.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.pr.view.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.view.comments",
+                "names": [
+                  "--comments"
+                ],
+                "description": "Show comments.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.pr.create",
+            "name": "create",
+            "description": "Create a pull request.",
+            "options": [
+              {
+                "id": "gh.pr.create.title",
+                "names": [
+                  "--title"
+                ],
+                "description": "Title.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "TITLE"
+              },
+              {
+                "id": "gh.pr.create.body",
+                "names": [
+                  "--body"
+                ],
+                "description": "Body.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "BODY"
+              },
+              {
+                "id": "gh.pr.create.base",
+                "names": [
+                  "--base"
+                ],
+                "description": "Base branch.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "BRANCH"
+              },
+              {
+                "id": "gh.pr.create.head",
+                "names": [
+                  "--head"
+                ],
+                "description": "Head branch.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "BRANCH"
+              },
+              {
+                "id": "gh.pr.create.draft",
+                "names": [
+                  "--draft"
+                ],
+                "description": "Create as draft.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.create.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.pr.merge",
+            "name": "merge",
+            "description": "Merge a pull request.",
+            "arguments": [
+              {
+                "id": "gh.pr.merge.num",
+                "name": "number",
+                "description": "PR number or URL.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.pr.merge.squash",
+                "names": [
+                  "--squash"
+                ],
+                "description": "Squash and merge.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.merge.merge",
+                "names": [
+                  "--merge"
+                ],
+                "description": "Regular merge.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.merge.rebase",
+                "names": [
+                  "--rebase"
+                ],
+                "description": "Rebase and merge.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.merge.auto",
+                "names": [
+                  "--auto"
+                ],
+                "description": "Auto-merge when checks pass.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.pr.merge.del",
+                "names": [
+                  "-d",
+                  "--delete-branch"
+                ],
+                "description": "Delete branch after merge.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.pr.checkout",
+            "name": "checkout",
+            "description": "Check out a PR branch.",
+            "arguments": [
+              {
+                "id": "gh.pr.checkout.num",
+                "name": "number",
+                "description": "PR number or branch.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "gh.pr.status",
+            "name": "status",
+            "description": "Show PR status for the repo."
+          }
+        ]
+      },
+      {
+        "id": "gh.issue",
+        "name": "issue",
+        "description": "Issues.",
+        "commands": [
+          {
+            "id": "gh.issue.list",
+            "name": "list",
+            "description": "List issues.",
+            "options": [
+              {
+                "id": "gh.issue.list.state",
+                "names": [
+                  "--state"
+                ],
+                "description": "Filter by state.",
+                "schema": {
+                  "type": "enum",
+                  "choices": [
+                    {
+                      "value": "open"
+                    },
+                    {
+                      "value": "closed"
+                    },
+                    {
+                      "value": "all"
+                    }
+                  ],
+                  "default": "open"
+                },
+                "valueName": "STATE"
+              },
+              {
+                "id": "gh.issue.list.author",
+                "names": [
+                  "--author"
+                ],
+                "description": "Filter by author.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "USER"
+              },
+              {
+                "id": "gh.issue.list.label",
+                "names": [
+                  "-l",
+                  "--label"
+                ],
+                "description": "Filter by label.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "LABEL"
+              },
+              {
+                "id": "gh.issue.list.limit",
+                "names": [
+                  "--limit"
+                ],
+                "description": "Max number to fetch.",
+                "schema": {
+                  "type": "integer",
+                  "default": 30
+                },
+                "valueName": "N"
+              }
+            ]
+          },
+          {
+            "id": "gh.issue.view",
+            "name": "view",
+            "description": "View an issue.",
+            "arguments": [
+              {
+                "id": "gh.issue.view.num",
+                "name": "number",
+                "description": "Issue number or URL.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.issue.view.comments",
+                "names": [
+                  "--comments"
+                ],
+                "description": "Show comments.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.issue.view.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.issue.create",
+            "name": "create",
+            "description": "Create an issue.",
+            "options": [
+              {
+                "id": "gh.issue.create.title",
+                "names": [
+                  "--title"
+                ],
+                "description": "Title.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "TITLE"
+              },
+              {
+                "id": "gh.issue.create.body",
+                "names": [
+                  "--body"
+                ],
+                "description": "Body.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "BODY"
+              },
+              {
+                "id": "gh.issue.create.label",
+                "names": [
+                  "-l",
+                  "--label"
+                ],
+                "description": "Labels.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "LABELS"
+              },
+              {
+                "id": "gh.issue.create.assignee",
+                "names": [
+                  "-a",
+                  "--assignee"
+                ],
+                "description": "Assignees.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "USERS"
+              },
+              {
+                "id": "gh.issue.create.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.issue.close",
+            "name": "close",
+            "description": "Close an issue.",
+            "arguments": [
+              {
+                "id": "gh.issue.close.num",
+                "name": "number",
+                "description": "Issue number.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.issue.close.comment",
+                "names": [
+                  "--comment"
+                ],
+                "description": "Closing comment.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gh.auth",
+        "name": "auth",
+        "description": "Authentication.",
+        "commands": [
+          {
+            "id": "gh.auth.status",
+            "name": "status",
+            "description": "Show auth status."
+          },
+          {
+            "id": "gh.auth.login",
+            "name": "login",
+            "description": "Log in.",
+            "options": [
+              {
+                "id": "gh.auth.login.host",
+                "names": [
+                  "--hostname"
+                ],
+                "description": "Hostname.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "HOST"
+              },
+              {
+                "id": "gh.auth.login.proto",
+                "names": [
+                  "--git-protocol"
+                ],
+                "description": "Git protocol.",
+                "schema": {
+                  "type": "enum",
+                  "choices": [
+                    {
+                      "value": "https"
+                    },
+                    {
+                      "value": "ssh"
+                    }
+                  ]
+                },
+                "valueName": "PROTO"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gh.release",
+        "name": "release",
+        "description": "Releases.",
+        "commands": [
+          {
+            "id": "gh.release.list",
+            "name": "list",
+            "description": "List releases.",
+            "options": [
+              {
+                "id": "gh.release.list.limit",
+                "names": [
+                  "--limit"
+                ],
+                "description": "Max number to fetch.",
+                "schema": {
+                  "type": "integer",
+                  "default": 30
+                },
+                "valueName": "N"
+              }
+            ]
+          },
+          {
+            "id": "gh.release.view",
+            "name": "view",
+            "description": "View a release.",
+            "arguments": [
+              {
+                "id": "gh.release.view.tag",
+                "name": "tag",
+                "description": "Tag name.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.release.view.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.release.create",
+            "name": "create",
+            "description": "Create a release.",
+            "arguments": [
+              {
+                "id": "gh.release.create.tag",
+                "name": "tag",
+                "description": "Tag name.",
+                "schema": {
+                  "type": "string"
+                },
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.release.create.title",
+                "names": [
+                  "--title"
+                ],
+                "description": "Title.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "TITLE"
+              },
+              {
+                "id": "gh.release.create.notes",
+                "names": [
+                  "--notes"
+                ],
+                "description": "Release notes.",
+                "schema": {
+                  "type": "string"
+                },
+                "valueName": "NOTES"
+              },
+              {
+                "id": "gh.release.create.draft",
+                "names": [
+                  "--draft"
+                ],
+                "description": "Save as draft.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.release.create.pre",
+                "names": [
+                  "--prerelease"
+                ],
+                "description": "Mark as prerelease.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gh.run",
+        "name": "run",
+        "description": "Workflow runs.",
+        "commands": [
+          {
+            "id": "gh.run.list",
+            "name": "list",
+            "description": "List runs.",
+            "options": [
+              {
+                "id": "gh.run.list.limit",
+                "names": [
+                  "--limit"
+                ],
+                "description": "Max number to fetch.",
+                "schema": {
+                  "type": "integer",
+                  "default": 20
+                },
+                "valueName": "N"
+              },
+              {
+                "id": "gh.run.list.status",
+                "names": [
+                  "--status"
+                ],
+                "description": "Filter by status.",
+                "schema": {
+                  "type": "enum",
+                  "choices": [
+                    {
+                      "value": "queued"
+                    },
+                    {
+                      "value": "in_progress"
+                    },
+                    {
+                      "value": "completed"
+                    },
+                    {
+                      "value": "waiting"
+                    },
+                    {
+                      "value": "requested"
+                    },
+                    {
+                      "value": "action_required"
+                    },
+                    {
+                      "value": "cancelled"
+                    },
+                    {
+                      "value": "failure"
+                    },
+                    {
+                      "value": "neutral"
+                    },
+                    {
+                      "value": "skipped"
+                    },
+                    {
+                      "value": "stale"
+                    },
+                    {
+                      "value": "success"
+                    }
+                  ]
+                },
+                "valueName": "STATUS"
+              },
+              {
+                "id": "gh.run.list.web",
+                "names": [
+                  "-w",
+                  "--web"
+                ],
+                "description": "Open in browser.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gh.run.view",
+            "name": "view",
+            "description": "View a run.",
+            "arguments": [
+              {
+                "id": "gh.run.view.id",
+                "name": "run-id",
+                "description": "Run ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "gh.run.view.log",
+                "names": [
+                  "--log"
+                ],
+                "description": "Show logs.",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "id": "gh.run.view.verbose",
+                "names": [
+                  "-v",
+                  "--verbose"
+                ],
+                "description": "Verbose output.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schemaVersion": "1.0",
+  "longDescription": "gh brings GitHub PRs, issues, repos, releases, and Actions to the terminal.",
+  "globalOptions": [
+    {
+      "id": "gh.global.repo",
+      "names": [
+        "-R",
+        "--repo"
+      ],
+      "description": "Select another repository [HOST/]OWNER/REPO.",
+      "schema": {
+        "type": "string"
+      },
+      "valueName": "REPO"
+    }
+  ]
+}
