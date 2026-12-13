@@ -104,5 +104,5 @@ registry/
 
 At runtime `internal/registry.RegistryDir()` locates it by searching upward
 from the working directory, then the executable dir, then
-`~/.local/share/unicli/registry`. See [Registry](registry.md) for the
+`~/.unicli/registry`. See [Registry](registry.md) for the
 distribution design and [TUI](tui.md) for how the IR is rendered.

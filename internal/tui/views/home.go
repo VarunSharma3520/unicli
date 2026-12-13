@@ -23,7 +23,7 @@ type HomeModel struct {
 	Copied    bool
 }
 
-var bannerColors = []string{"99", "105", "111", "117", "123", "212"}
+var bannerColors = []string{"#76e7e2", "#86d5f3", "#83aeff", "#a7a8ff", "#b4a0ff", "#c5a7ef"}
 
 var bannerArt = []string{
 	"██╗   ██╗███╗   ██╗██╗ ██████╗██╗     ██╗",
@@ -224,7 +224,11 @@ func (m HomeModel) menuRows() []string {
 		if i == m.cursor {
 			rows = append(rows, components.SelectedStyle.Render("> "+row[2:]+pad))
 		} else {
-			rows = append(rows, "  "+components.DimStyle.Render(row[2:3])+row[3:]+pad)
+			label := components.TitleStyle.Render(m.items[i])
+			if i < len(descs) && descs[i] != "" {
+				label += "   " + components.DimStyle.Render(descs[i])
+			}
+			rows = append(rows, "  "+components.ValueStyle.Render(row[2:3])+"  "+label+pad)
 		}
 	}
 	return rows
@@ -258,7 +262,7 @@ func (m HomeModel) content() string {
 	if m.CLIName != "" {
 		tagline = m.CLIName + " " + lipgloss.NewStyle().Foreground(components.Muted).Render("\u2014") + " universal CLI runner"
 	}
-	lines = append(lines, "", centerPad(components.DimStyle.Render(tagline), w), "")
+	lines = append(lines, centerPad(components.DimStyle.Render("────────────────────────"), w), centerPad(components.DimStyle.Render(tagline), w), "")
 	for _, row := range m.menuRows() {
 		lines = append(lines, centerPad(row, w))
 	}

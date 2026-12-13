@@ -57,7 +57,7 @@ func cliNames(pkgs []registry.Package) []string {
 	var names []string
 	for _, p := range pkgs {
 		if p.Available {
-		names = append(names, p.Name)
+			names = append(names, p.Name)
 		}
 	}
 	return names
@@ -113,7 +113,7 @@ func NewModel() Model {
 			}
 			if l, err := ir.LoadFromDir(filepath.Join(regDir, p.Name)); err == nil {
 				loaded = l
-							break
+				break
 			}
 		}
 	}
@@ -142,7 +142,7 @@ func NewModel() Model {
 		prefs:     prefs,
 		picker:    views.NewSelectModel(pkgs),
 		regDir:    regDir,
-		}
+	}
 }
 
 func (m Model) Init() tea.Cmd {
@@ -183,7 +183,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if key.String() == "ctrl+c" || !m.inputMode() {
 				return m, tea.Quit
 			}
-		case "h", "left":
+		case "h":
 			if !m.inputMode() {
 				switch m.screen {
 				case CommandScreen:
@@ -226,13 +226,17 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.IR = loaded
 		m.command = views.NewCommandModel(loaded)
 		m.command.Confirm = m.prefs.ConfirmExecute
+		// The terminal size is usually received while the CLI picker is active.
+		// Carry it into the newly created command model so its first render uses
+		// the correct responsive layout without waiting for another resize.
+		m.command.Width, m.command.Height = m.width, m.height
 		m.settings = m.settings.SetChoices(m.availableNames())
 		m.configure = views.NewConfigureModel(loaded)
 		m.home.CLIName = loaded.Name
 		m.lastCLI = loaded.Name
 		m.home = m.home.SetLastCLI(loaded.Name)
 		_ = state.SaveLastCLI(loaded.Name)
-			m.screen = CommandScreen
+		m.screen = CommandScreen
 		return m, nil
 	case views.MsgConfigure:
 		m.screen = ConfigureScreen
@@ -324,7 +328,6 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 	return m, cmd
 }
-
 
 func (m Model) View() tea.View {
 	var content string

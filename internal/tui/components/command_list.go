@@ -2,6 +2,7 @@ package components
 
 import (
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/VarunSharma3520/unicli/internal/ir"
 	"strings"
 )
@@ -150,14 +151,11 @@ func (m CommandList) View() tea.View {
 		}
 		indent := strings.Repeat("  ", entry.Depth)
 		row := "  " + marker + " " + indent + entry.Cmd.Name
-		if entry.Cmd.Description != "" {
-			row += DimStyle.Render(" - " + entry.Cmd.Description)
-		}
 		w := m.Width
 		if w <= 0 {
 			w = ListWidth
 		}
-		row = FitCell(row, w)
+		row = lipgloss.NewStyle().Width(w).Render(row)
 		if selected {
 			row = SelectedStyle.Render(row)
 		}

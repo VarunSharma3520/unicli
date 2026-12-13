@@ -16,6 +16,20 @@ func tempPath(t *testing.T) string {
 	return p
 }
 
+func TestDefaultPath(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("UNICLI_STATE_PATH", "")
+	got, err := Path()
+	if err != nil {
+		t.Fatalf("Path: %v", err)
+	}
+	want := filepath.Join(home, ".unicli", "state.json")
+	if got != want {
+		t.Fatalf("Path = %q, want %q", got, want)
+	}
+}
+
 func TestRoundTrip(t *testing.T) {
 	tempPath(t)
 	if err := SaveLastCLI("docker"); err != nil {

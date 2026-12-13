@@ -59,11 +59,7 @@ Edited on the Settings screen, applied live, persisted in the state file:
 
 ## State file
 
-Last-used CLI + settings persist as JSON via `os.UserConfigDir()`:
-
-- Linux: `~/.config/unicli/state.json` (`$XDG_CONFIG_HOME` respected)
-- macOS: `~/Library/Application Support/unicli/state.json`
-- Windows: `%AppData%\unicli\state.json`
+Last-used CLI + settings persist as JSON at `~/.unicli/state.json`.
 
 `UNICLI_STATE_PATH` overrides the location. A missing or corrupt file falls
 back to defaults silently; saves are best-effort and never block the TUI.
@@ -72,10 +68,10 @@ back to defaults silently; saves are best-effort and never block the TUI.
 
 | Variable | Default | Purpose |
 | -------- | ------- | ------- |
-| `UNICLI_REGISTRY_URL` | placeholder | Remote registry (not yet used) |
-| `UNICLI_CONFIG_PATH` | `~/.config/unicli/uncli.conf` | Local config file |
-| `UNICLI_CACHE_PATH` | `~/.cache/unicli/` | Cache dir |
-| `UNICLI_INSTALL_PATH` | `~/.local/share/unicli` | PM install target |
+| `UNICLI_REGISTRY_URL` | `https://registry.unicli.varun.win` | HTTP registry base URL; set empty for bundled registry |
+| `UNICLI_CONFIG_PATH` | `~/.unicli/uncli.conf` | Local config file |
+| `UNICLI_CACHE_PATH` | `~/.unicli/cache/` | Cache dir |
+| `UNICLI_INSTALL_PATH` | `~/.unicli/registry/` | PM install target |
 | `UNICLI_LOG_LEVEL` | (unset) | Log verbosity |
 
 Also see [Registry](registry.md) for package layout and

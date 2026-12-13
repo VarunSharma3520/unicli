@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+
+	"github.com/VarunSharma3520/unicli/internal/config"
 )
 
 // Package is one CLI entry from the registry index.
@@ -17,7 +19,7 @@ type Package struct {
 
 type indexFile struct {
 	SchemaVersion string `json:"schemaVersion"`
-	Packages []struct {
+	Packages      []struct {
 		Name        string `json:"name"`
 		Version     string `json:"version"`
 		Description string `json:"description"`
@@ -56,9 +58,25 @@ func dirHasIR(dir, name string) bool {
 	return err == nil
 }
 
-// RegistryDir locates the registry: upward search from cwd, then beside the
-// binary, then the user share dir. Returns "" when none is found.
+// RegistryDir prefers the installed registry, then falls back to bundled IR.
 func RegistryDir() string {
+	if custom := os.Getenv("UNICLI_INSTALL_PATH"); custom != "" {
+		if dirHasIndex(custom) {
+			return custom
+		}
+		return BundledDir()
+	}
+	if home, err := config.HomeDir(); err == nil {
+		d := filepath.Join(home, "registry")
+		if dirHasIndex(d) {
+			return d
+		}
+	}
+	return BundledDir()
+}
+
+// BundledDir locates the checked-in registry beside the source or binary.
+func BundledDir() string {
 	if cwd, err := os.Getwd(); err == nil {
 		d := cwd
 		for i := 0; i < 6; i++ {
@@ -79,12 +97,5 @@ func RegistryDir() string {
 			return d
 		}
 	}
-	if home, err := os.UserHomeDir(); err == nil {
-		d := filepath.Join(home, ".local", "share", "unicli", "registry")
-		if dirHasIndex(d) {
-			return d
-		}
-	}
 	return ""
 }
-

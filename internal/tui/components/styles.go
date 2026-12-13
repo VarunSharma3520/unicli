@@ -7,23 +7,23 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// Palette.
+// Palette shared across the terminal screens and the website.
 var (
-	Accent     = lipgloss.Color("99")  // purple — titles, focus markers
-	Hot        = lipgloss.Color("212") // pink — cursor, prompt
-	Muted      = lipgloss.Color("241") // gray — descriptions, hints
-	Success    = lipgloss.Color("42")  // green — ok, copied, bool on
-	Danger     = lipgloss.Color("196") // red — required, errors
-	ValueColor = lipgloss.Color("117") // light blue — values
-	CmdColor   = lipgloss.Color("86")  // teal — command preview
-	SelBG      = lipgloss.Color("57")  // dark blue — selected row
-	SelFG      = lipgloss.Color("230") // near-white — selected row text
+	Accent     = lipgloss.Color("#83aeff") // blue — titles
+	Hot        = lipgloss.Color("#76e7e2") // cyan — cursor, prompt
+	Muted      = lipgloss.Color("#a6b6cb") // slate — descriptions, hints
+	Success    = lipgloss.Color("#80deb2") // green — ok, copied, bool on
+	Danger     = lipgloss.Color("#ff8d99") // coral — required, errors
+	ValueColor = lipgloss.Color("#b4a0ff") // violet — values
+	CmdColor   = lipgloss.Color("#76e7e2") // cyan — command preview
+	SelBG      = lipgloss.Color("#263f61") // blue — selected row
+	SelFG      = lipgloss.Color("#f4f7ff") // white — selected row text
 )
 
 var (
 	TitleStyle      = lipgloss.NewStyle().Bold(true).Foreground(Accent)
 	SubtitleStyle   = lipgloss.NewStyle().Foreground(Muted)
-	PanelTitleStyle = lipgloss.NewStyle().Bold(true).Foreground(Accent)
+	PanelTitleStyle = lipgloss.NewStyle().Bold(true).Foreground(Hot)
 	PanelIdleStyle  = lipgloss.NewStyle().Foreground(Muted)
 	SelectedStyle   = lipgloss.NewStyle().Background(SelBG).Foreground(SelFG).Bold(true)
 	CursorStyle     = lipgloss.NewStyle().Bold(true).Foreground(Hot)

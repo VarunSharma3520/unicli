@@ -2,6 +2,28 @@
 
 The **UniCLI Registry** is a central repository for distributing CLI **IR packages**.
 
+## HTTP server (Cloudflare Workers)
+
+The Hono Worker in `worker/index.js` serves the checked-in `registry/` files
+through Cloudflare's static assets binding. `npm run build` copies the registry
+and the [website](site.md) into `dist/` for deployment. It exposes:
+
+| Route | File |
+| ----- | ---- |
+| `GET /index.json` | `registry/index.json` |
+| `GET /:name/manifest.json` | `registry/:name/manifest.json` |
+| `GET /:name/ir.json` | `registry/:name/ir.json` |
+
+Run `npm install` and `npm run dev` to serve it locally at
+`http://localhost:8787`. Run `npm run deploy` after configuring Wrangler
+authentication to publish the Worker. The Cloudflare configuration is in
+`wrangler.jsonc`; it uploads `registry/` as static assets and routes requests
+through Hono. The Go CLI uses `https://registry.unicli.varun.win` by default
+for `install`, `search`, `info`, `update`, and `outdated`. Set
+`UNICLI_REGISTRY_URL` to another base URL to use a different registry, or set
+it to an empty string to use the bundled registry. Installed packages live in
+`~/.unicli/registry/` by default and are the TUI's first choice.
+
 It allows users to install a CLI definition with:
 
 ```bash
@@ -221,7 +243,7 @@ The **Package Manager installs the package**.
 
 After installation (resolved by `internal/registry.RegistryDir`: upward
 search from the working directory, then the executable dir, then
-`~/.local/share/unicli/registry`):
+`~/.unicli/registry`):
 
 ```text
 registry/

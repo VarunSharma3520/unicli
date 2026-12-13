@@ -1,6 +1,7 @@
 package registry
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -30,6 +31,8 @@ func TestLoadIndex(t *testing.T) {
 }
 
 func TestRegistryDirFindsRepoRoot(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("UNICLI_INSTALL_PATH", "")
 	dir := RegistryDir()
 	if dir == "" {
 		t.Fatal("RegistryDir found nothing")
@@ -40,6 +43,16 @@ func TestRegistryDirFindsRepoRoot(t *testing.T) {
 	}
 }
 
+func TestRegistryDirPrefersInstalled(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("UNICLI_INSTALL_PATH", dir)
+	if err := os.WriteFile(filepath.Join(dir, "index.json"), []byte(`{"schemaVersion":"1.0","packages":[]}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got := RegistryDir(); got != dir {
+		t.Fatalf("RegistryDir = %q, want %q", got, dir)
+	}
+}
 
 func TestEveryAvailableIRLoads(t *testing.T) {
 	pkgs, err := LoadIndex("../../registry")

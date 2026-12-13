@@ -11,17 +11,19 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "unicli",
-	Short: "Interactive interfaces for command-line tools",
+	Use:           "unicli",
+	Short:         "Interactive interfaces for command-line tools",
+	SilenceUsage:  true,
+	SilenceErrors: true,
 }
 
 func main() {
- // loading confirguration
-	if _, err := config.Load(); err != nil {
+	settings, err := config.Load()
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	
+
 	// No arguments -> open TUI.
 	if len(os.Args) == 1 {
 		if err := tui.Run(); err != nil {
@@ -30,9 +32,14 @@ func main() {
 		}
 		return
 	}
-	
+
 	// Add package-manager commands.
-	rootCmd.AddCommand(pm.Commands()...)
+	commands, err := pm.Commands(settings)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	rootCmd.AddCommand(commands...)
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)

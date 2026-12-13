@@ -2,6 +2,7 @@ package components
 
 import (
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"fmt"
 	"github.com/VarunSharma3520/unicli/internal/ir"
 	"strconv"
@@ -117,6 +118,7 @@ type OptionList struct {
 	EditPos   int
 	Offset    int
 	MaxRows   int
+	Width     int
 }
 
 func NewOptionList(args []ir.Argument, opts []ir.Option) OptionList {
@@ -292,16 +294,9 @@ func (m OptionList) SetCursor(i int) OptionList {
 }
 
 func (m OptionList) ItemAtLine(line int) int {
-	nargs := m.ArgsCount
-	if line == 0 || line == nargs+1 {
-		return -1
-	}
-	if line >= 1 && line <= nargs {
-		return line - 1
-	}
-	j := line - (nargs + 2)
-	if j >= 0 && j < len(m.Items)-nargs {
-		return nargs + j
+	_, _, mapping := m.renderLines()
+	if line >= 0 && line < len(mapping) {
+		return mapping[line]
 	}
 	return -1
 }
@@ -327,31 +322,18 @@ func (m OptionList) Activate(i int) OptionList {
 	return m
 }
 
-func (m OptionList) cursorLine() int {
-	nargs := 0
-	for _, it := range m.Items {
-		if it.Type == FieldArgBool || it.Type == FieldArgString {
-			nargs++
-		}
-	}
-	if m.Cursor < nargs {
-		return 1 + m.Cursor
-	}
-	return 1 + nargs + 1 + (m.Cursor - nargs)
-}
-
 func (m OptionList) EnsureVisible() OptionList {
-	total := len(m.Items) + 2
+	lines, cursorLine, _ := m.renderLines()
+	total := len(lines)
 	if m.MaxRows <= 0 || total <= m.MaxRows {
 		m.Offset = 0
 		return m
 	}
-	line := m.cursorLine()
-	if line < m.Offset {
-		m.Offset = line
+	if cursorLine < m.Offset {
+		m.Offset = cursorLine
 	}
-	if line >= m.Offset+m.MaxRows {
-		m.Offset = line - m.MaxRows + 1
+	if cursorLine >= m.Offset+m.MaxRows {
+		m.Offset = cursorLine - m.MaxRows + 1
 	}
 	if maxOff := total - m.MaxRows; m.Offset > maxOff {
 		m.Offset = maxOff
@@ -360,8 +342,39 @@ func (m OptionList) EnsureVisible() OptionList {
 }
 
 func (m OptionList) View() tea.View {
+	lines, _, _ := m.renderLines()
+	if m.MaxRows > 0 && len(lines) > m.MaxRows {
+		off := m.Offset
+		if maxOff := len(lines) - m.MaxRows; off > maxOff {
+			off = maxOff
+		}
+		if off < 0 {
+			off = 0
+		}
+		lines = lines[off : off+m.MaxRows]
+	}
+	return tea.NewView(strings.Join(lines, "\n"))
+}
+
+func (m OptionList) renderLines() ([]string, int, []int) {
+	width := m.Width
+	if width <= 0 {
+		width = 46
+	}
 	var lines []string
-	lines = append(lines, PanelTitleStyle.Render("  Arguments:"))
+	var lineItems []int
+	cursorLine := 0
+	appendWrapped := func(text string, itemIndex int) {
+		wrapped := strings.Split(lipgloss.NewStyle().Width(width).Render(text), "\n")
+		if itemIndex == m.Cursor {
+			cursorLine = len(lines)
+		}
+		for range wrapped {
+			lineItems = append(lineItems, itemIndex)
+		}
+		lines = append(lines, wrapped...)
+	}
+	appendWrapped(PanelTitleStyle.Render("  Arguments:"), -1)
 	for i, item := range m.Items {
 		isArg := item.Type == FieldArgBool || item.Type == FieldArgString
 		if !isArg {
@@ -380,9 +393,9 @@ func (m OptionList) View() tea.View {
 		if item.Required {
 			req = RequiredStyle.Render(" (required)")
 		}
-		lines = append(lines, fmt.Sprintf("    %s %s%s%s", cursor, label, req, m.itemValueView(item, i)))
+		appendWrapped(fmt.Sprintf("    %s %s%s%s", cursor, label, req, m.itemValueView(item, i)), i)
 	}
-	lines = append(lines, PanelTitleStyle.Render("  Options:"))
+	appendWrapped(PanelTitleStyle.Render("  Options:"), -1)
 	for i, item := range m.Items {
 		isArg := item.Type == FieldArgBool || item.Type == FieldArgString
 		if isArg {
@@ -397,19 +410,9 @@ func (m OptionList) View() tea.View {
 		if focused {
 			label = TitleStyle.Render(item.Label)
 		}
-		lines = append(lines, fmt.Sprintf("    %s %s%s", cursor, label, m.itemValueView(item, i)))
+		appendWrapped(fmt.Sprintf("    %s %s%s", cursor, label, m.itemValueView(item, i)), i)
 	}
-	if m.MaxRows > 0 && len(lines) > m.MaxRows {
-		off := m.Offset
-		if maxOff := len(lines) - m.MaxRows; off > maxOff {
-			off = maxOff
-		}
-		if off < 0 {
-			off = 0
-		}
-		lines = lines[off : off+m.MaxRows]
-	}
-	return tea.NewView(strings.Join(lines, "\n"))
+	return lines, cursorLine, lineItems
 }
 
 func (m OptionList) itemValueView(item OptionItem, idx int) string {
@@ -441,4 +444,3 @@ func (m OptionList) itemValueView(item OptionItem, idx int) string {
 		return ""
 	}
 }
-

@@ -169,7 +169,7 @@ Once an IR package is installed, it is stored locally.
 
 For example (the runtime locates `registry/` by searching upward from the
 working directory, then the executable dir, then
-`~/.local/share/unicli/registry` — see `internal/registry.RegistryDir`):
+`~/.unicli/registry` — see `internal/registry.RegistryDir`):
 
 ```text
 registry/
@@ -785,9 +785,11 @@ What exists today vs. the design above:
   and strict argv building with validation. See [IR Schema](ir-schema.md).
 - **Executor — implemented.** Structured argv execution with env vars,
   streaming output, and cancellation.
-- **Registry — static, bundled.** `registry/` ships `index.json` plus `git`
-  and `docker` packages; remote fetching is not wired yet.
-- **PM — stubs.** `install`/`rm`/`update`/`ls`/`search`/`info`/`clean`/
-  `outdated` exist as commands but the manager logic is unimplemented.
+- **Registry — static, bundled, and HTTP served.** `registry/` ships
+  `index.json` and CLI packages. A Hono Cloudflare Worker serves the files;
+  remote fetching from the Go CLI is not wired yet.
+- **PM — implemented.** `install`/`rm`/`update`/`ls`/`search`/`info`/`clean`/
+  `outdated` manage validated local IR packages. The hosted registry supplies
+  packages over HTTP by default; an empty registry URL uses the bundled files.
 - **Web / GUI — not started.** The IR is UI-independent by design, so future
   renderers consume the same schema.

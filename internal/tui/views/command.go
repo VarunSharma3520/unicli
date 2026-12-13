@@ -35,14 +35,22 @@ type CommandModel struct {
 }
 
 func (m CommandModel) listW() int {
+	if m.Width > 0 && m.Width < 100 {
+		return max(1, m.Width-4)
+	}
 	lw, _ := components.PanelWidths(m.Width - 2)
 	return lw
 }
 
 func (m CommandModel) detailW() int {
+	if m.Width > 0 && m.Width < 100 {
+		return max(1, m.Width-4)
+	}
 	_, dw := components.PanelWidths(m.Width - 2)
 	return dw
 }
+
+func (m CommandModel) singlePanel() bool { return m.Width > 0 && m.Width < 100 }
 
 func (m CommandModel) leftRowCount() int {
 	n := len(m.CmdList.Filtered)
@@ -235,14 +243,15 @@ func (m CommandModel) buildCommand() (argv []string, display string, verr string
 	return argv, strings.Join(parts, " "), verr
 }
 
-
 func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 	if ws, ok := msg.(tea.WindowSizeMsg); ok {
 		m.Height = ws.Height
 		m.Width = ws.Width
 		m.CmdList.MaxRows = m.commandRows()
+		m.CmdList.Width = m.listW()
 		m.CmdList = m.CmdList.EnsureVisible()
 		m.OptList.MaxRows = m.commandRows()
+		m.OptList.Width = m.detailW()
 		m.OptList = m.OptList.EnsureVisible()
 		return m, nil
 	}
@@ -331,7 +340,9 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 				if entry := m.CmdList.Selected(); entry != nil {
 					m = m.selectEntry(entry)
 				}
-				m.Focus = "commands"
+				// A single click selects the command and opens its arguments
+				// panel, so keyboard users can immediately move/edit the fields.
+				m.Focus = "details"
 				m.updatePreview()
 				return m, nil
 			}
@@ -418,7 +429,7 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 			return m, tea.Quit
 		case "esc":
 			return m, func() tea.Msg { return MsgHome{} }
-		case "tab":
+		case "right":
 			if len(m.CmdList.Filtered) == 0 {
 				return m, nil
 			}
@@ -427,10 +438,13 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 					m = m.selectEntry(entry)
 				}
 				m.Focus = "details"
-			} else {
-				m.Focus = "commands"
 			}
 			return m, nil
+		case "left":
+			if m.Focus == "details" {
+				m.Focus = "commands"
+				return m, nil
+			}
 		case "y":
 			if !m.Search.Active && !m.OptList.Editing {
 				_ = clipboard.Copy(m.Preview)
@@ -447,7 +461,7 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 			}
 			preview := m.Preview
 			return m, func() tea.Msg { return MsgPreview{Command: preview, Argv: argv} }
-		case "e", "enter":
+		case "enter":
 			if len(m.CmdList.Filtered) == 0 {
 				return m, nil
 			}
@@ -455,18 +469,21 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 				if entry := m.CmdList.Selected(); entry != nil {
 					m = m.selectEntry(entry)
 				}
-			} else if msg.String() == "enter" {
-				break
-			}
-			m.updatePreview()
-			if m.ValidErr != "" {
+				m.Focus = "details"
 				return m, nil
 			}
-			preview, argv := m.Preview, m.PreviewArgv
-			if m.Confirm {
-				return m, func() tea.Msg { return MsgPreview{Command: preview, Argv: argv} }
+			// In the details panel Enter edits or toggles the focused field.
+		default:
+			if msg.String() == "e" || msg.String() == "r" {
+				return m.runSelected()
 			}
-			return m, func() tea.Msg { return MsgExecute{Command: preview, Argv: argv} }
+		}
+		if m.Focus == "details" {
+			var cmd tea.Cmd
+			m.OptList, cmd = m.OptList.Update(msg)
+			_ = cmd
+			m.updatePreview()
+			return m, nil
 		}
 	}
 
@@ -498,6 +515,26 @@ func (m CommandModel) Update(msg tea.Msg) (CommandModel, tea.Cmd) {
 
 	m.updatePreview()
 	return m, nil
+}
+
+func (m CommandModel) runSelected() (CommandModel, tea.Cmd) {
+	if len(m.CmdList.Filtered) == 0 {
+		return m, nil
+	}
+	if m.Focus == "commands" {
+		if entry := m.CmdList.Selected(); entry != nil {
+			m = m.selectEntry(entry)
+		}
+	}
+	m.updatePreview()
+	if m.ValidErr != "" {
+		return m, nil
+	}
+	preview, argv := m.Preview, m.PreviewArgv
+	if m.Confirm {
+		return m, func() tea.Msg { return MsgPreview{Command: preview, Argv: argv} }
+	}
+	return m, func() tea.Msg { return MsgExecute{Command: preview, Argv: argv} }
 }
 
 func (m *CommandModel) updatePreview() {
@@ -554,11 +591,11 @@ func sideBySide(left, right string, leftW, rightW int, focusLeft bool, leftTitle
 	return sb.String()
 }
 
-
 func commandHelp() string {
 	h := help.New().ShortHelpView([]key.Binding{
-		key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "switch panel")),
-		key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "run")),
+		key.NewBinding(key.WithKeys("left", "right"), key.WithHelp("←/→", "switch panel")),
+		key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "select / edit")),
+		key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "run")),
 		key.NewBinding(key.WithKeys("?"), key.WithHelp("?", "keymaps")),
 	})
 	return h
@@ -600,6 +637,14 @@ func (m CommandModel) content() string {
 	header := components.NewHeader(m.IR.Name, m.IR.Description).View().Content
 	crumbPath := append([]string{m.IR.Name}, m.SelectedPath...)
 	crumb := truncLine(components.DimStyle.Render(strings.Join(crumbPath, " > ")), m.Width)
+	description := ""
+	if m.Selected != nil && len(m.SelectedPath) > 0 && m.Selected.Description != "" {
+		w := m.Width - 4
+		if w < 1 {
+			w = m.detailW()
+		}
+		description = lipgloss.NewStyle().Width(w).Render(components.DimStyle.Render(m.Selected.Description))
+	}
 	line := components.PreviewCmdStyle.Render(m.Preview)
 	if m.Focus == "commands" {
 		line = components.CursorStyle.Render("> ") + line
@@ -620,6 +665,9 @@ func (m CommandModel) content() string {
 		errLine = components.ErrStyle.Render("! "+m.ValidErr) + "\n"
 	}
 	top := header + "\n" + crumb + "\n"
+	if description != "" {
+		top += description + "\n"
+	}
 	tail := "\n" + preview + "\n\n" + searchLine + errLine + helpText
 	h := m.Height
 	if h <= 0 {
@@ -637,6 +685,7 @@ func (m CommandModel) content() string {
 	}
 	body := ""
 	m.CmdList.Width = m.listW()
+	m.OptList.Width = m.detailW()
 	for {
 		m.CmdList.MaxRows = rows
 		m.OptList.MaxRows = rows
@@ -657,11 +706,20 @@ func (m CommandModel) content() string {
 		}
 		rightTitle := fmt.Sprintf("Details (%d)", len(m.OptList.Items))
 		if m.Focus == "commands" {
-			rightTitle = "tab\u2192 " + rightTitle
+			rightTitle = "\u2192 " + rightTitle
 		} else {
-			leftTitle = "tab\u2192 " + leftTitle
+			leftTitle = "\u2190 " + leftTitle
 		}
-		body = truncLines(sideBySide(m.CmdList.View().Content, m.OptList.View().Content, m.listW(), m.detailW(), m.Focus == "commands", leftTitle, rightTitle), m.Width)
+		if m.singlePanel() {
+			if m.Focus == "commands" {
+				body = components.PanelTitleStyle.Render(leftTitle) + "\n" + m.CmdList.View().Content
+			} else {
+				body = components.PanelTitleStyle.Render(rightTitle) + "\n" + m.OptList.View().Content
+			}
+		} else {
+			body = sideBySide(m.CmdList.View().Content, m.OptList.View().Content, m.listW(), m.detailW(), m.Focus == "commands", leftTitle, rightTitle)
+		}
+		body = truncLines(body, m.Width)
 		if visualLines(top+body+tail, m.Width) <= h || rows <= 1 {
 			break
 		}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1a">
+  <meta name="description" content="Get UniCLI for Windows, Linux, or macOS. Build from source today and check GitHub for future binary releases.">
+  <title>Download · UniCLI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090e1a'/%3E%3Cpath d='m18 18 14 14-14 14M35 46h12' fill='none' stroke='%2376e7e2' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="UniCLI home"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>UniCLI<span class="brand-dot">.</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/download">Download</a>
+        <a href="https://github.com/VarunSharma3520/unicli" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta" href="/download">Get UniCLI <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+    <section class="download-hero wrap"><div class="eyebrow"><span class="pulse"></span> GET STARTED</div><h1>UniCLI for <em>your machine.</em></h1><p>Choose your operating system and build the CLI in a few commands.</p><div class="platform-nav"><a href="#windows">Windows</a><a href="#linux">Linux</a><a href="#macos">macOS</a></div></section>
+    <section class="release-note wrap"><span class="release-note-icon">i</span><div><strong>Prebuilt binaries are not published yet.</strong><p>The source is available now. Use the steps below to build for your OS; the release link will show downloadable binaries when they are published.</p></div></section>
+    <section class="download-grid wrap" aria-label="Build instructions by operating system">
+      <article class="os-card" id="windows"><div class="os-card-top"><span class="os-icon" aria-hidden="true">⊞</span><span class="os-badge">SOURCE BUILD</span></div><h3>Windows</h3><p>Build a native Windows executable with Go.</p><div class="code-label">BUILD WITH GO 1.25.5+</div><pre><code><span class="code-command">git</span> clone <span class="code-url">https://github.com/VarunSharma3520/unicli.git</span>
+<span class="code-command">cd</span> unicli
+<span class="code-command">go</span> build <span class="code-flag">-o</span> unicli.exe <span class="code-path">./cmd/unicli</span>
+.\unicli.exe --help</code></pre><a class="os-link" href="https://github.com/VarunSharma3520/unicli/releases" target="_blank" rel="noopener noreferrer">Check GitHub releases <span aria-hidden="true">↗</span></a></article>
+      <article class="os-card" id="linux"><div class="os-card-top"><span class="os-icon" aria-hidden="true">🐧</span><span class="os-badge">SOURCE BUILD</span></div><h3>Linux</h3><p>Build a native Linux executable with Go.</p><div class="code-label">BUILD WITH GO 1.25.5+</div><pre><code><span class="code-command">git</span> clone <span class="code-url">https://github.com/VarunSharma3520/unicli.git</span>
+<span class="code-command">cd</span> unicli
+<span class="code-command">go</span> build <span class="code-flag">-o</span> unicli <span class="code-path">./cmd/unicli</span>
+./unicli --help</code></pre><a class="os-link" href="https://github.com/VarunSharma3520/unicli/releases" target="_blank" rel="noopener noreferrer">Check GitHub releases <span aria-hidden="true">↗</span></a></article>
+      <article class="os-card" id="macos"><div class="os-card-top"><span class="os-icon" aria-hidden="true">⌥</span><span class="os-badge">SOURCE BUILD</span></div><h3>macOS</h3><p>Build a native macOS executable with Go.</p><div class="code-label">BUILD WITH GO 1.25.5+</div><pre><code><span class="code-command">git</span> clone <span class="code-url">https://github.com/VarunSharma3520/unicli.git</span>
+<span class="code-command">cd</span> unicli
+<span class="code-command">go</span> build <span class="code-flag">-o</span> unicli <span class="code-path">./cmd/unicli</span>
+./unicli --help</code></pre><a class="os-link" href="https://github.com/VarunSharma3520/unicli/releases" target="_blank" rel="noopener noreferrer">Check GitHub releases <span aria-hidden="true">↗</span></a></article>
+    </section>
+    <section class="download-help wrap"><div><span class="feature-num">AFTER INSTALLING</span><h2>Open the interface.</h2><p>Run <code>unicli</code> with no arguments to open the TUI. Use commands like <code>unicli search git</code> and <code>unicli install git</code> to manage definitions.</p></div><a class="button button-quiet" href="https://github.com/VarunSharma3520/unicli" target="_blank" rel="noopener noreferrer">Explore the source <span aria-hidden="true">↗</span></a></section>
+  </main>
+    <footer class="site-footer">
+      <div><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>UniCLI<span class="brand-dot">.</span></span></a><p>Interfaces for the tools you already use.</p></div>
+      <div class="footer-links"><a href="/download">Download</a><a href="https://github.com/VarunSharma3520/unicli" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://registry.unicli.varun.win/index.json" target="_blank" rel="noopener noreferrer">Registry ↗</a></div>
+    </footer>
+  </div>
+</body>
+</html>

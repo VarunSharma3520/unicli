@@ -41,16 +41,31 @@ func findEnv(cfg []Env, key string) Env {
 }
 
 func TestLoadCreatesConfigFile(t *testing.T) {
-	cfg := loadWithHome(t, t.TempDir())
+	home := t.TempDir()
+	cfg := loadWithHome(t, home)
 	e := findEnv(cfg, "UNICLI_CONFIG_PATH")
-	if e.Value == "" {
-		t.Fatal("ConfigPath is empty")
-	}
-	if base := filepath.Base(e.Value); base != "uncli.conf" {
-		t.Fatalf("ConfigPath base = %q", base)
+	if want := filepath.Join(home, ".unicli", "uncli.conf"); e.Value != want {
+		t.Fatalf("ConfigPath = %q, want %q", e.Value, want)
 	}
 	if _, err := os.Stat(e.Value); err != nil {
 		t.Fatalf("config file not created: %v", err)
+	}
+}
+
+func TestLoadCreatesCacheAndRegistryDirs(t *testing.T) {
+	home := t.TempDir()
+	cfg := loadWithHome(t, home)
+	for key, dir := range map[string]string{
+		"UNICLI_CACHE_PATH":   "cache",
+		"UNICLI_INSTALL_PATH": "registry",
+	} {
+		want := filepath.Join(home, ".unicli", dir)
+		if got := findEnv(cfg, key).Value; got != want {
+			t.Errorf("%s = %q, want %q", key, got, want)
+		}
+		if info, err := os.Stat(want); err != nil || !info.IsDir() {
+			t.Errorf("%s directory missing: %v", key, err)
+		}
 	}
 }
 
@@ -82,10 +97,26 @@ func TestLoadEnvOverrideWins(t *testing.T) {
 	}
 }
 
-func TestLoadRequiredMissingErrors(t *testing.T) {
+func TestLoadUsesHostedRegistryByDefault(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	unsetVars(t, "UNICLI_REGISTRY_URL")
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if got := findEnv(cfg, "UNICLI_REGISTRY_URL").Value; got != "https://registry.unicli.varun.win" {
+		t.Fatalf("registry URL = %q, want hosted registry", got)
+	}
+}
+
+func TestLoadAllowsBundledRegistryOverride(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("UNICLI_REGISTRY_URL", "")
-	if _, err := Load(); err == nil {
-		t.Fatal("expected error for empty required UNICLI_REGISTRY_URL")
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if got := findEnv(cfg, "UNICLI_REGISTRY_URL").Value; got != "" {
+		t.Fatalf("registry URL = %q, want empty", got)
 	}
 }

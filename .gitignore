@@ -32,3 +32,8 @@ go.work.sum
 # .vscode/
 
 bin/
+node_modules/
+.wrangler/
+dist/
+internal/tui/.components-original/
+internal/tui/.views-original/

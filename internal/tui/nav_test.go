@@ -167,7 +167,7 @@ func gotoPath(t *testing.T, m Model, path string) Model {
 	for m.command.CmdList.Cursor > idx {
 		m = send(m, keyPress("k"))
 	}
-	return send(m, keyPress("tab")) // select without running
+	return send(m, keyPress("right")) // select without running
 }
 
 func setItem(m Model, label, value string) Model {
@@ -256,6 +256,9 @@ func TestClickSelectsCommand(t *testing.T) {
 	}
 	if m.command.Selected == nil {
 		t.Fatal("click did not select entry")
+	}
+	if m.command.Focus != "details" {
+		t.Fatalf("click focus = %q, want details", m.command.Focus)
 	}
 }
 
@@ -406,18 +409,23 @@ func TestEditEatsKeys(t *testing.T) {
 	}
 }
 
-func TestEnterRunsDirectly(t *testing.T) {
+func TestArrowsSelectAndEnterEdits(t *testing.T) {
 	m := gotoPath(t, loadGit(t), "git > status")
 	if m.command.Focus != "details" {
-		t.Fatalf("tab did not switch to details, focus = %q", m.command.Focus)
+		t.Fatalf("right arrow did not switch to details, focus = %q", m.command.Focus)
 	}
 	if got := m.command.Preview; got != "git status" {
 		t.Fatalf("preview = %q, want %q", got, "git status")
 	}
-	m = send(m, keyPress("tab")) // back to commands
+	m = send(m, keyPress("left"))
 	m = send(m, keyPress("enter"))
+	if m.command.Focus != "details" || m.screen != CommandScreen {
+		t.Fatalf("enter did not select command, focus = %q, screen = %v", m.command.Focus, m.screen)
+	}
+	m = send(m, keyPress("left"))
+	m = send(m, keyPress("r"))
 	if m.screen != ResultScreen {
-		t.Fatalf("enter did not run directly, screen = %v", m.screen)
+		t.Fatalf("r did not run command, screen = %v", m.screen)
 	}
 }
 

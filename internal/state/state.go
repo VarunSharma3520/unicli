@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/VarunSharma3520/unicli/internal/config"
 )
 
 // Settings are the user-tunable TUI preferences, persisted in the same
@@ -39,18 +41,16 @@ type State struct {
 }
 
 // Path returns the state file location. UNICLI_STATE_PATH overrides it
-// (used by tests). Otherwise the OS-standard user config dir is used:
-// %AppData% on Windows, ~/Library/Application Support on macOS,
-// $XDG_CONFIG_HOME or ~/.config on Linux.
+// (used by tests). Otherwise it lives in ~/.unicli.
 func Path() (string, error) {
 	if p, ok := os.LookupEnv("UNICLI_STATE_PATH"); ok && strings.TrimSpace(p) != "" {
 		return p, nil
 	}
-	dir, err := os.UserConfigDir()
+	dir, err := config.HomeDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, "unicli", "state.json"), nil
+	return filepath.Join(dir, "state.json"), nil
 }
 
 // Load reads the state file. A missing or corrupt file yields defaults
